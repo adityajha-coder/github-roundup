@@ -49,11 +49,11 @@ export default function VersusSection({ standalone = false }: { standalone?: boo
   return (
     <section
       id="versus"
-      className={`mx-auto max-w-[1200px] px-5 sm:px-7 ${standalone ? "pt-6" : "pb-20 pt-8 sm:pt-14"}`}
+      className={`mx-auto max-w-[1200px] px-4 sm:px-7 ${standalone ? "pt-6" : "pb-20 pt-8 sm:pt-14"}`}
     >
       <div className="grid overflow-hidden border-[3px] border-ink shadow-[10px_10px_0_var(--ink)] lg:grid-cols-[1.08fr_1fr]">
         {/* Left: Editorial Split Duel Showcase */}
-        <div className="relative flex flex-col justify-between bg-[#111] p-6 text-white sm:p-9">
+        <div className="relative flex min-w-0 flex-col justify-between bg-[#111] p-5 text-white sm:p-9">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-block -skew-x-12 border-2 border-lime bg-lime px-3 py-1 font-mono text-[11px] font-black uppercase tracking-[.14em] text-[#111]">
@@ -141,7 +141,7 @@ export default function VersusSection({ standalone = false }: { standalone?: boo
         </div>
 
         {/* Right: Twin-Corner Challenge Launchpad */}
-        <div className="flex flex-col justify-center border-t-[3px] border-ink bg-paper p-6 sm:p-9 lg:border-l-[3px] lg:border-t-0">
+        <div className="flex min-w-0 flex-col justify-center border-t-[3px] border-ink bg-paper p-5 sm:p-9 lg:border-l-[3px] lg:border-t-0">
           <div className="font-mono text-xs font-extrabold uppercase tracking-[.16em] opacity-70">
             Start a showdown
           </div>

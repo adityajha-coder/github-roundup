@@ -9,7 +9,7 @@ export const metadata = {
 export default function VersusIndexPage() {
   return (
     <main className="min-h-[100svh] pb-16">
-      <nav className="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-5 sm:px-7">
+      <nav className="mx-auto flex max-w-[1200px] items-center justify-between gap-3 px-4 py-4 sm:px-7 sm:py-5">
         <Link href="/" className="flex items-center gap-2 text-xl">
           <Brand />
         </Link>

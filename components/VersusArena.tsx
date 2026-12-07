@@ -70,28 +70,28 @@ export default function VersusArena({ result }: { result: VersusResult }) {
 
   return (
     <main className="min-h-[100svh] pb-20">
-      <nav className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-3 px-5 py-5 sm:px-7">
+      <nav className="mx-auto flex max-w-[1100px] flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-7 sm:py-5">
         <Link href="/" className="flex items-center gap-2 text-lg">
           <Brand />
         </Link>
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center sm:gap-2.5">
           <Link
             href={`/vs/${b.login}/${a.login}`}
-            className="rounded-full border-2 border-ink bg-paper px-4 py-1.5 font-mono text-xs font-extrabold uppercase tracking-[.08em] transition hover:-translate-y-0.5"
+            className="flex items-center justify-center rounded-full border-2 border-ink bg-paper px-2.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-[.06em] transition hover:-translate-y-0.5 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-[.08em]"
           >
             Swap Sides
           </Link>
           <button
             type="button"
             onClick={() => setRematchOpen((o) => !o)}
-            className="rounded-full border-2 border-ink bg-paper px-4 py-1.5 font-mono text-xs font-extrabold uppercase tracking-[.08em] transition hover:-translate-y-0.5"
+            className="flex items-center justify-center rounded-full border-2 border-ink bg-paper px-2.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-[.06em] transition hover:-translate-y-0.5 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-[.08em]"
           >
             {rematchOpen ? "Close" : "New Duel"}
           </button>
           <button
             type="button"
             onClick={shareBattle}
-            className="rounded-full border-2 border-ink bg-lime px-4 py-1.5 font-mono text-xs font-extrabold uppercase tracking-[.08em] text-[#111] shadow-[3px_3px_0_var(--ink)] transition hover:-translate-y-0.5"
+            className="col-span-2 flex items-center justify-center rounded-full border-2 border-ink bg-lime px-2.5 py-2 font-mono text-[11px] font-extrabold uppercase tracking-[.06em] text-[#111] shadow-[3px_3px_0_var(--ink)] transition hover:-translate-y-0.5 sm:col-span-1 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-[.08em]"
           >
             {copied ? "Link Copied" : "Share Result"}
           </button>
@@ -99,7 +99,7 @@ export default function VersusArena({ result }: { result: VersusResult }) {
       </nav>
 
       {rematchOpen && (
-        <div className="mx-auto mb-6 max-w-[1100px] px-5 sm:px-7">
+        <div className="mx-auto mb-6 max-w-[1100px] px-4 sm:px-7">
           <form
             onSubmit={submitRematch}
             noValidate
@@ -113,7 +113,7 @@ export default function VersusArena({ result }: { result: VersusResult }) {
                 aria-label="First GitHub username"
                 spellCheck={false}
                 maxLength={80}
-                className="rounded-full border-2 border-[#111] bg-white px-4 py-2 font-mono text-sm font-bold text-[#111] outline-none"
+                className="rounded-full border-2 border-[#111] bg-white px-4 py-2.5 font-mono text-base font-bold text-[#111] outline-none"
               />
               <span className="text-center font-display text-lg font-black">VS</span>
               <input
@@ -123,7 +123,7 @@ export default function VersusArena({ result }: { result: VersusResult }) {
                 aria-label="Second GitHub username"
                 spellCheck={false}
                 maxLength={80}
-                className="rounded-full border-2 border-[#111] bg-white px-4 py-2 font-mono text-sm font-bold text-[#111] outline-none"
+                className="rounded-full border-2 border-[#111] bg-white px-4 py-2.5 font-mono text-base font-bold text-[#111] outline-none"
               />
               <button
                 type="submit"
@@ -138,25 +138,25 @@ export default function VersusArena({ result }: { result: VersusResult }) {
         </div>
       )}
 
-      <section className="mx-auto max-w-[1100px] px-5 pt-2 sm:px-7">
+      <section className="mx-auto max-w-[1100px] px-4 pt-2 sm:px-7">
         {/* Verdict & Scoreboard Hero */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden border-[3px] border-ink bg-[#111] p-5 text-white shadow-[8px_8px_0_var(--ink)] sm:p-8"
+          className="relative overflow-hidden border-[3px] border-ink bg-[#111] p-4 text-white shadow-[6px_6px_0_var(--ink)] sm:p-8 sm:shadow-[8px_8px_0_var(--ink)]"
         >
           <div className="grid items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
             {/* Player A */}
             <Link
               href={`/u/${a.login}`}
-              className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.04] p-4 transition hover:border-lime/70"
+              className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.04] p-3 transition hover:border-lime/70 sm:gap-4 sm:p-4"
             >
               <div className={`relative shrink-0 rounded-full p-1 ${winner === "a" ? "bg-lime" : "bg-white/25"}`}>
                 <img
                   src={a.avatarUrl}
                   alt={`@${a.login}`}
-                  className="h-16 w-16 rounded-full object-cover sm:h-20 sm:w-20"
+                className="h-14 w-14 rounded-full object-cover sm:h-20 sm:w-20"
                 />
                 {winner === "a" && (
                   <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 rounded-full border-2 border-[#111] bg-lime px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-[.08em] text-[#111]">
@@ -176,7 +176,7 @@ export default function VersusArena({ result }: { result: VersusResult }) {
                   <span className="truncate">{a.persona.type}</span>
                 </div>
               </div>
-              <div className="ml-auto pl-2 font-wide text-4xl font-black tabular-nums text-lime sm:text-5xl">
+              <div className="ml-auto pl-1 font-wide text-3xl font-black tabular-nums text-lime sm:pl-2 sm:text-5xl">
                 {aScore}
               </div>
             </Link>
@@ -217,13 +217,13 @@ export default function VersusArena({ result }: { result: VersusResult }) {
             {/* Player B */}
             <Link
               href={`/u/${b.login}`}
-              className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.04] p-4 transition hover:border-[#fe51ad]/70 md:flex-row-reverse md:text-right"
+              className="group flex min-w-0 items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.04] p-3 transition hover:border-[#fe51ad]/70 sm:gap-4 sm:p-4 md:flex-row-reverse md:text-right"
             >
               <div className={`relative shrink-0 rounded-full p-1 ${winner === "b" ? "bg-[#fe51ad]" : "bg-white/25"}`}>
                 <img
                   src={b.avatarUrl}
                   alt={`@${b.login}`}
-                  className="h-16 w-16 rounded-full object-cover sm:h-20 sm:w-20"
+                className="h-14 w-14 rounded-full object-cover sm:h-20 sm:w-20"
                 />
                 {winner === "b" && (
                   <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 rounded-full border-2 border-[#111] bg-[#fe51ad] px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-[.08em] text-[#111]">
@@ -243,7 +243,7 @@ export default function VersusArena({ result }: { result: VersusResult }) {
                   <span className="truncate">{b.persona.type}</span>
                 </div>
               </div>
-              <div className="ml-auto pl-2 font-wide text-4xl font-black tabular-nums text-[#fe51ad] md:ml-0 md:mr-auto md:pl-0 md:pr-2 sm:text-5xl">
+              <div className="ml-auto pl-1 font-wide text-3xl font-black tabular-nums text-[#fe51ad] md:ml-0 md:mr-auto md:pl-0 md:pr-2 sm:text-5xl">
                 {bScore}
               </div>
             </Link>
@@ -258,7 +258,7 @@ export default function VersusArena({ result }: { result: VersusResult }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.08 + idx * 0.07, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="border-[3px] border-ink p-5 text-white shadow-[6px_6px_0_var(--ink)] sm:p-6"
+              className="border-[3px] border-ink p-4 text-white shadow-[5px_5px_0_var(--ink)] sm:p-6 sm:shadow-[6px_6px_0_var(--ink)]"
               style={{ background: r.bg }}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -268,7 +268,7 @@ export default function VersusArena({ result }: { result: VersusResult }) {
                   <span className="hidden text-white/60 sm:inline">· {r.metric}</span>
                 </div>
                 <span
-                  className={`rounded-full px-3 py-1 font-mono text-xs font-black uppercase tracking-[.08em] ${
+                  className={`max-w-[58%] truncate rounded-full px-2.5 py-1 text-right font-mono text-[10px] font-black uppercase tracking-[.06em] sm:max-w-none sm:px-3 sm:text-xs sm:tracking-[.08em] ${
                     r.winner === "tie"
                       ? "bg-white/20 text-white"
                       : "border-2 border-[#111] bg-lime text-[#111]"
@@ -325,20 +325,20 @@ export default function VersusArena({ result }: { result: VersusResult }) {
         </div>
 
         {/* Footer links to full wraps */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-[3px] border-ink bg-paper p-5 shadow-[6px_6px_0_var(--ink)]">
+        <div className="mt-8 flex flex-col items-stretch gap-4 border-[3px] border-ink bg-paper p-4 shadow-[5px_5px_0_var(--ink)] sm:flex-row sm:items-center sm:justify-between sm:p-5 sm:shadow-[6px_6px_0_var(--ink)]">
           <div className="font-display text-lg font-extrabold tracking-tight">
             Explore their full 10-card stories
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href={`/u/${a.login}`}
-              className="rounded-full border-2 border-ink bg-lime px-5 py-2 font-mono text-xs font-extrabold uppercase tracking-[.08em] text-[#111] shadow-[3px_3px_0_var(--ink)]"
+              className="rounded-full border-2 border-ink bg-lime px-5 py-2.5 text-center font-mono text-xs font-extrabold uppercase tracking-[.08em] text-[#111] shadow-[3px_3px_0_var(--ink)]"
             >
               @{a.login}&apos;s Wrap →
             </Link>
             <Link
               href={`/u/${b.login}`}
-              className="rounded-full border-2 border-ink bg-[#fe51ad] px-5 py-2 font-mono text-xs font-extrabold uppercase tracking-[.08em] text-[#111] shadow-[3px_3px_0_var(--ink)]"
+              className="rounded-full border-2 border-ink bg-[#fe51ad] px-5 py-2.5 text-center font-mono text-xs font-extrabold uppercase tracking-[.08em] text-[#111] shadow-[3px_3px_0_var(--ink)]"
             >
               @{b.login}&apos;s Wrap →
             </Link>

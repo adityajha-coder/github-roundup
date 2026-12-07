@@ -60,21 +60,21 @@ export default function Hero() {
   }
 
   return (
-    <main className="relative touch-pan-y overflow-hidden">
+    <main className="relative isolate touch-pan-y overflow-hidden">
       <SquaresField mask="radial-gradient(ellipse 52% 44vh at 50% 50vh, transparent 34%, #000 86%)" />
-      <header className="relative grid min-h-[100svh] grid-rows-[auto_1fr]">
+      <header className="relative grid min-h-[max(100svh,560px)] grid-rows-[auto_1fr]">
 
-        <nav className="relative z-10 flex items-center justify-between px-5 py-[18px] sm:px-7 sm:py-5">
+        <nav className="relative z-10 flex items-center justify-between px-4 py-4 sm:px-7 sm:py-5">
           <a
             href="#"
-            className="inline-flex items-center gap-2.5 rounded-full border-2 border-ink bg-paper/95 px-3.5 py-1.5 text-lg shadow-[3px_3px_0_var(--ink)] backdrop-blur-sm transition hover:-translate-y-0.5 sm:text-xl"
+            className="inline-flex max-w-full items-center gap-2 rounded-full border-2 border-ink bg-paper/95 px-3 py-1.5 text-base shadow-[3px_3px_0_var(--ink)] backdrop-blur-sm transition hover:-translate-y-0.5 sm:gap-2.5 sm:px-3.5 sm:text-xl"
           >
-            <Logo />
+            <span className="scale-[.86] sm:scale-100"><Logo /></span>
             <Brand />
           </a>
         </nav>
 
-        <div className="relative z-10 flex flex-col items-center justify-center px-5 py-6 text-center">
+        <div className="relative z-10 flex flex-col items-center justify-center px-4 py-4 text-center sm:px-5 sm:py-6">
           <p className="inline-block border-2 border-ink bg-lime px-3 py-1 text-xs font-extrabold uppercase tracking-[.16em] text-[#111] shadow-[3px_3px_0_var(--ink)]">
             {YEAR} edition
           </p>
@@ -82,7 +82,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-            className="mt-4 max-w-[1000px] text-balance font-display text-[clamp(2.5rem,8.2vw,7rem)] font-extrabold leading-[1.1] tracking-[-0.035em]"
+            className="mt-3 max-w-[22rem] text-balance font-display text-[clamp(2.35rem,11vw,7rem)] font-extrabold leading-[1.03] tracking-[-0.045em] sm:mt-4 sm:max-w-[1000px] sm:text-[clamp(2.5rem,8.2vw,7rem)] sm:leading-[1.1] sm:tracking-[-0.035em]"
           >
             Your year on GitHub, rounded{" "}
             <mark className="bg-lime px-[.1em] leading-none text-[#111] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">up.</mark>
@@ -91,7 +91,7 @@ export default function Hero() {
           <form
             onSubmit={submit}
             noValidate
-            className={`mt-8 flex w-[min(640px,100%)] items-center rounded-full border-[3px] bg-paper p-1.5 shadow-[4px_4px_0_var(--ink)] focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-[3px] focus-within:outline-lime sm:mt-10 sm:p-2 ${err ? "border-[var(--err)]" : "border-ink"}`}
+            className={`mt-6 flex w-[min(640px,100%)] flex-col items-stretch gap-1.5 rounded-[1.75rem] border-[3px] bg-paper p-1.5 shadow-[4px_4px_0_var(--ink)] focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-[3px] focus-within:outline-lime sm:mt-10 sm:flex-row sm:items-center sm:gap-0 sm:rounded-full sm:p-2 ${err ? "border-[var(--err)]" : "border-ink"}`}
           >
             <input
               ref={input}
@@ -103,21 +103,21 @@ export default function Hero() {
               autoCapitalize="off"
               spellCheck={false}
               maxLength={80}
-              className="min-w-0 flex-1 bg-transparent px-4 py-2 font-mono text-sm font-bold outline-none placeholder:text-ink placeholder:opacity-45 sm:px-5 sm:text-base"
+              className="min-w-0 w-full flex-1 bg-transparent px-4 py-2.5 font-mono text-base font-bold outline-none placeholder:text-ink placeholder:opacity-45 sm:w-auto sm:px-5 sm:py-2"
             />
             <button
               type="submit"
               disabled={busy}
-              className="shrink-0 whitespace-nowrap rounded-full bg-ink px-5 py-2.5 text-sm font-extrabold text-lime transition-colors hover:bg-lime hover:text-[#111] active:translate-x-0.5 active:translate-y-0.5 disabled:opacity-70 dark:bg-lime dark:text-[#111] sm:px-6 sm:py-3 sm:text-base"
+              className="w-full shrink-0 whitespace-nowrap rounded-full bg-ink px-5 py-3 text-base font-extrabold text-lime transition-colors hover:bg-lime hover:text-[#111] active:translate-x-0.5 active:translate-y-0.5 disabled:opacity-70 dark:bg-lime dark:text-[#111] sm:w-auto sm:px-6 sm:py-3"
             >
               {busy ? "Building…" : `Unwrap ${YEAR} →`}
             </button>
           </form>
 
-          <div className="mt-4 h-1 w-[min(640px,100%)] bg-[var(--sq0)]">
+          <div className="mt-3 h-1 w-[min(640px,100%)] bg-[var(--sq0)] sm:mt-4">
             {busy && <motion.div className="h-full bg-[var(--sq4)]" initial={{ width: 0 }} animate={{ width: "92%" }} transition={{ duration: 6, ease: "easeOut" }} />}
           </div>
-          <p role="status" aria-live="polite" className={`mt-3 min-h-[3.25rem] max-w-[600px] text-sm leading-relaxed ${err ? "text-[var(--err)]" : "opacity-80"}`}>
+          <p role="status" aria-live="polite" className={`mt-2 min-h-[2.5rem] max-w-[600px] text-sm leading-relaxed sm:mt-3 sm:min-h-[3.25rem] ${err ? "text-[var(--err)]" : "opacity-80"}`}>
             {err || HINT}
           </p>
         </div>
