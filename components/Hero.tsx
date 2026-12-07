@@ -26,7 +26,15 @@ const STEPS = [
 ];
 
 function Logo() {
-  return <img src="/logo.png" alt="" className="h-7 w-7 rounded-md object-contain" aria-hidden />;
+  return (
+    <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-7 w-7 shrink-0" aria-hidden>
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="#111111" stroke="#c6ff3a" strokeWidth="3" />
+      <rect x="14" y="14" width="15" height="15" rx="4" fill="#3f8f0f" />
+      <rect x="14" y="35" width="15" height="15" rx="4" fill="#7fc41f" />
+      <rect x="35" y="35" width="15" height="15" rx="4" fill="#c6ff3a" />
+      <path d="M36 27L48 15M48 15H37M48 15V26" stroke="#c6ff3a" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
 }
 
 export default function Hero() {
@@ -65,19 +73,17 @@ export default function Hero() {
 
   return (
     <>
-      <header className="relative grid min-h-[100svh] touch-pan-y grid-rows-[auto_1fr_auto] overflow-hidden">
+      <header className="relative grid min-h-[100svh] touch-pan-y grid-rows-[auto_1fr] overflow-hidden">
         <SquaresField />
 
         <nav className="relative z-10 flex items-center justify-between px-5 py-[18px] sm:px-7 sm:py-5">
           <a href="#" className="flex items-center gap-2.5 text-xl"><Logo /><Brand /></a>
-          <div className="hidden gap-6 text-[13px] font-bold sm:flex">
-            <a href="#see" className="hover:underline">What you get</a>
-            <a href="#how" className="hover:underline">How it works</a>
-          </div>
         </nav>
 
         <div className="relative z-10 flex flex-col items-center justify-center px-5 py-6 text-center">
-          <p className="text-xs font-bold uppercase tracking-[.16em]">{YEAR} edition</p>
+          <p className="inline-block border-2 border-ink bg-lime px-3 py-1 text-xs font-extrabold uppercase tracking-[.16em] text-[#111] shadow-[3px_3px_0_var(--ink)]">
+            {YEAR} edition
+          </p>
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -120,11 +126,6 @@ export default function Hero() {
           <p role="status" aria-live="polite" className={`mt-3 min-h-[3.25rem] max-w-[600px] text-sm leading-relaxed ${err ? "text-[var(--err)]" : "opacity-80"}`}>
             {err || HINT}
           </p>
-        </div>
-
-        <div className="relative z-10 pb-5 text-center text-[13px] font-bold">
-          <a href="#see" className="border-b-2 border-ink">See what you get ↓</a>
-          <span className="opacity-60"> · Move or tap anywhere to play</span>
         </div>
       </header>
 

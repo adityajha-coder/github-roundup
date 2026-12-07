@@ -7,10 +7,10 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 const wide = Archivo({ subsets: ["latin"], variable: "--font-wide", axes: ["wdth"] });
 
 export const metadata: Metadata = {
-  title: "GitHub-RoundUp: your year on GitHub, rounded up",
+  title: "GitHub-RoundUp - your year on GitHub, rounded up",
   description: "Type a GitHub username and watch your year play out as a story.",
   icons: {
-    icon: "/logo.png",
+    icon: "/logo.svg",
     apple: "/logo.png",
   },
 };
