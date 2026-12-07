@@ -1,6 +1,6 @@
 # GitHub-RoundUp
 
-Your year on GitHub, rounded up into an interactive 9-card story.
+Your year on GitHub, rounded up into an interactive 10-card story and 5-card VS Friend face-off.
 
 ## Setup
 
@@ -26,6 +26,19 @@ Your year on GitHub, rounded up into an interactive 9-card story.
 - `npm run build` — Build for production
 - `npm run start` — Start the production server
 - `npx tsc --noEmit` — Run TypeScript typechecking
+
+## Rate Limits & Production Hosting
+
+The server reads `process.env.GITHUB_TOKEN` (`lib/github.ts`) and queries GitHub's GraphQL API (`https://api.github.com/graphql`):
+
+- **Hourly Quota**: A standard GitHub Personal Access Token allows **5,000 GraphQL points per hour** (resets hourly; exceeding it returns `403`/`429`).
+- **Cost per Lookup**:
+  - **Single Wrap (`/u/[username]`)**: `1` profile/calendar query + up to `6` commit-history queries (top 6 active repos) = **up to 7 GraphQL requests** (~7–10 points) per uncached user.
+  - **VS Friend (`/vs/[userA]/[userB]`)**: Runs both lookups in parallel = **up to 14 GraphQL requests** if neither user is cached.
+- **Effective Capacity**: Results are cached for **6 hours** (`MAX_ENTRIES = 500` in `lib/cache.ts`) with in-flight request deduplication:
+  - Roughly **500–700 unique uncached wraps/hour** (or **250–350 unique uncached VS battles/hour**).
+  - Shared/repeat visits within 6 hours make **0 GitHub API calls**.
+- **Serverless Note**: `lib/cache.ts` stores data in a process-local `Map`. Single-server deployments (VPS, Railway, Render, Fly.io) share this cache across all visitors, whereas multi-instance serverless platforms (like Vercel) do not share memory across cold instances—swap `lib/cache.ts` for **Upstash Redis / Vercel KV** if scaling on serverless.
 
 ## Notes
 
