@@ -7,7 +7,8 @@ import Brand from "./Brand";
 import SquaresField from "./SquaresField";
 import { isValidLogin, normalizeLogin } from "@/lib/validate";
 
-const HINT = "No login needed. We only read public GitHub data. Private repos can be added after your roundup loads.";
+const HINT = "No login needed. We only read public GitHub data.";
+const YEAR = new Date().getFullYear();
 
 type Sample = { bg: string; fg?: string; label: string; big: string; small?: boolean; note: string; bars?: number[]; hbars?: number[] };
 const SAMPLES: Sample[] = [
@@ -71,7 +72,7 @@ export default function Hero() {
         </nav>
 
         <div className="relative z-10 flex flex-col items-center justify-center px-5 py-6 text-center">
-          <p className="text-xs font-bold uppercase tracking-[.16em]">2026 edition</p>
+          <p className="text-xs font-bold uppercase tracking-[.16em]">{YEAR} edition</p>
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -81,14 +82,11 @@ export default function Hero() {
             Your year on GitHub, rounded{" "}
             <mark className="bg-lime px-[.1em] leading-none text-[#111] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">up.</mark>
           </motion.h1>
-          <p className="mt-6 max-w-[520px] text-base leading-relaxed opacity-80">
-            Type a username and watch your year play out as a story. Streaks, night-owl hours, top languages, even your coding twin.
-          </p>
 
           <form
             onSubmit={submit}
             noValidate
-            className={`mt-9 flex w-[min(640px,100%)] items-center rounded-full border-[3px] bg-paper p-1.5 shadow-[4px_4px_0_var(--ink)] focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-[3px] focus-within:outline-lime sm:p-2 ${err ? "border-[var(--err)]" : "border-ink"}`}
+            className={`mt-8 flex w-[min(640px,100%)] items-center rounded-full border-[3px] bg-paper p-1.5 shadow-[4px_4px_0_var(--ink)] focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-[3px] focus-within:outline-lime sm:mt-10 sm:p-2 ${err ? "border-[var(--err)]" : "border-ink"}`}
           >
             <input
               ref={input}
@@ -107,7 +105,7 @@ export default function Hero() {
               disabled={busy}
               className="shrink-0 whitespace-nowrap rounded-full bg-ink px-5 py-2.5 text-sm font-extrabold text-lime transition-colors hover:bg-lime hover:text-[#111] active:translate-x-0.5 active:translate-y-0.5 disabled:opacity-70 dark:bg-lime dark:text-[#111] sm:px-6 sm:py-3 sm:text-base"
             >
-              {busy ? "Building…" : "Unwrap 2026 →"}
+              {busy ? "Building…" : `Unwrap ${YEAR} →`}
             </button>
           </form>
 
@@ -127,7 +125,7 @@ export default function Hero() {
 
       <section id="see" className="mx-auto max-w-[1200px] px-5 pb-6 pt-16 sm:px-7 sm:pt-[88px]">
         <p className="text-xs font-bold uppercase tracking-[.16em]">What you get</p>
-        <h2 className="mt-3.5 max-w-[760px] text-balance font-display text-[clamp(1.9rem,4.8vw,3.75rem)] font-extrabold leading-none tracking-[-0.04em]">14 cards. One story. Yours.</h2>
+        <h2 className="mt-3.5 max-w-[760px] text-balance font-display text-[clamp(1.9rem,4.8vw,3.75rem)] font-extrabold leading-none tracking-[-0.04em]">9 cards. One story. Yours.</h2>
         <div className="-mr-5 mt-2 flex snap-x snap-mandatory gap-[26px] overflow-x-auto pb-11 pl-1 pr-3 pt-9">
           {SAMPLES.map((s, i) => (
             <motion.div
@@ -175,12 +173,12 @@ export default function Hero() {
           ))}
         </div>
         <div className="mt-[30px] border-[3px] border-ink bg-lime p-[18px_22px] text-sm font-bold leading-relaxed text-[#111] shadow-[6px_6px_0_var(--ink)]">
-          Private repos are opt-in. Connect GitHub after your roundup loads, and your access token isn’t kept once it is built.
+          Public data only. No account, no OAuth login, and no GitHub credentials required.
         </div>
       </section>
 
       <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 px-5 pb-10 pt-14 text-[13px] opacity-75 sm:px-7">
-        <span><Brand /> © 2026</span>
+        <span><Brand /> © {YEAR}</span>
         <span>Not affiliated with GitHub.</span>
       </footer>
     </>

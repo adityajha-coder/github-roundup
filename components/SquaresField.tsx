@@ -13,9 +13,10 @@ export default function SquaresField() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    const cv = ref.current!;
-    const host = cv.parentElement!;
-    const ctx = cv.getContext("2d")!;
+    const cv = ref.current;
+    const host = cv?.parentElement;
+    const ctx = cv?.getContext("2d");
+    if (!cv || !host || !ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fx = new Map<number, Fx>();
     let cols = 0, rows = 0, ox = 0, raf = 0, ripple = 0, last = 0;
@@ -24,7 +25,7 @@ export default function SquaresField() {
 
     const rect = (x: number, y: number, s: number) => {
       ctx.beginPath();
-      if ((ctx as any).roundRect) (ctx as any).roundRect(x, y, s, s, 5);
+      if (typeof ctx.roundRect === "function") ctx.roundRect(x, y, s, s, 5);
       else ctx.rect(x, y, s, s);
       ctx.fill();
     };

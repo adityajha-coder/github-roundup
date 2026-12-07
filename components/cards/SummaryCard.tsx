@@ -41,6 +41,16 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
   const share = async () => {
     const url = window.location.href;
     const title = `@${wrap.login}'s ${wrap.year} on GitHub`;
+    const copyLink = async () => {
+      try {
+        if (!navigator.clipboard?.writeText) return;
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1600);
+      } catch {
+        // Clipboard access may be blocked in non-secure contexts
+      }
+    };
     try {
       const blob = await renderSummaryPng(wrap, bg);
       if (blob && typeof File !== "undefined") {
@@ -50,9 +60,14 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
           return;
         }
       }
-      if (navigator.share) await navigator.share({ title, url });
-      else { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 1600); }
-    } catch {}
+      if (navigator.share) {
+        await navigator.share({ title, url });
+        return;
+      }
+      await copyLink();
+    } catch (e) {
+      if ((e as Error)?.name !== "AbortError") await copyLink();
+    }
   };
 
   return (
@@ -78,7 +93,7 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
             ))}
           </div>
         </Tile>
-        <Tile label="Peak hour" value={wrap.hasHours ? hour(wrap.peakHour) : "n/a"} color={theme.values.peakHour} labelColor={theme.labelColor} tileBg={theme.tileBg} />
+        <Tile label="Peak hour (UTC)" value={wrap.hasHours ? hour(wrap.peakHour) : "n/a"} color={theme.values.peakHour} labelColor={theme.labelColor} tileBg={theme.tileBg} />
         <Tile label="Streak" value={`${wrap.streak.longest} days`} color={theme.values.streak} labelColor={theme.labelColor} tileBg={theme.tileBg} />
         <Tile label="Top language" value={top} color={theme.values.topLang} labelColor={theme.labelColor} tileBg={theme.tileBg} small />
         <Tile label="Top repo" value={repo} color={theme.values.topRepo} labelColor={theme.labelColor} tileBg={theme.tileBg} small />

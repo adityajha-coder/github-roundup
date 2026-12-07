@@ -34,9 +34,19 @@ export default function CalendarCard({ wrap }: CardProps) {
           </div>
         ))}
       </div>
-      <Rise i={3} className="mt-[5cqw] font-mono text-[3.2cqw] leading-relaxed text-[#111]/85">
-        Longest streak: {wrap.streak.longest} days<br />
-        Busiest day: {dateLabel(wrap.busiest.date)}, {wrap.busiest.count} contributions
+      <Rise i={3} className="mt-[5cqw] space-y-[1cqw] font-mono text-[3.2cqw] leading-snug text-[#111]/85">
+        <div>
+          Longest streak:{" "}
+          <span className="inline-block bg-lime px-[.8cqw] py-[.2cqw] font-bold text-[#111]">
+            {wrap.streak.longest} days
+          </span>
+        </div>
+        <div>
+          Busiest day: {dateLabel(wrap.busiest.date)},{" "}
+          <span className="inline-block bg-lime px-[.8cqw] py-[.2cqw] font-bold text-[#111]">
+            {wrap.busiest.count} contributions
+          </span>
+        </div>
       </Rise>
     </Shell>
   );

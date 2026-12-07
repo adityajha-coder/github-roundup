@@ -7,7 +7,12 @@ export async function GET(req: Request, { params }: { params: { username: string
   if (!isValidLogin(params.username)) {
     return NextResponse.json({ error: "Invalid username" }, { status: 400 });
   }
-  const year = Number(new URL(req.url).searchParams.get("year")) || new Date().getFullYear();
+  const currentYear = new Date().getFullYear();
+  const rawYear = new URL(req.url).searchParams.get("year");
+  const year = rawYear === null ? currentYear : Number(rawYear);
+  if (!Number.isInteger(year) || year < 2008 || year > currentYear) {
+    return NextResponse.json({ error: "Invalid year" }, { status: 400 });
+  }
   try {
     return NextResponse.json(await getWrap(params.username, year));
   } catch (e) {

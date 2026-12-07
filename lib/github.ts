@@ -20,6 +20,42 @@ export class GhError extends Error {
   }
 }
 
+type GqlErrorItem = { type?: string; message?: string };
+type GqlResponse<T> = { data?: T; errors?: GqlErrorItem[] };
+
+type Q1Result = {
+  user: {
+    id: string;
+    login: string;
+    name: string | null;
+    avatarUrl: string;
+    contributionsCollection: {
+      totalCommitContributions: number;
+      totalIssueContributions: number;
+      totalPullRequestContributions: number;
+      totalPullRequestReviewContributions: number;
+      contributionCalendar: {
+        totalContributions: number;
+        weeks: { contributionDays: { date: string; contributionCount: number; weekday: number }[] }[];
+      };
+      commitContributionsByRepository: {
+        repository: { nameWithOwner: string; primaryLanguage: { name: string } | null };
+        contributions: { totalCount: number };
+      }[];
+    };
+  } | null;
+};
+
+type CommitNode = { committedDate: string; message: string; additions: number; deletions: number };
+type Q2Result = {
+  repository: {
+    defaultBranchRef: {
+      target: { history?: { nodes?: CommitNode[] } } | null;
+    } | null;
+  } | null;
+};
+type SampledCommit = CommitNode & { repo: string };
+
 async function gql<T>(query: string, variables: Record<string, unknown>): Promise<T> {
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new GhError(500, "Server is missing GITHUB_TOKEN. See README.");
@@ -31,10 +67,15 @@ async function gql<T>(query: string, variables: Record<string, unknown>): Promis
   });
   if (res.status === 401) throw new GhError(500, "GITHUB_TOKEN was rejected by GitHub.");
   if (res.status === 403 || res.status === 429) throw new GhError(429, "GitHub rate limit hit. Try again soon.");
-  const json: any = await res.json();
-  if (json.errors?.some((e: any) => e.type === "NOT_FOUND") && !json.data?.user) throw new GhError(404, "User not found.");
+  if (!res.ok) throw new GhError(502, `GitHub API returned ${res.status}.`);
+  const json = (await res.json()) as GqlResponse<T>;
+  const hasNotFound = json.errors?.some((e) => e.type === "NOT_FOUND");
+  if (hasNotFound && !(json.data as { user?: unknown } | undefined)?.user) {
+    throw new GhError(404, "User not found.");
+  }
   if (json.errors && !json.data) throw new GhError(502, json.errors[0]?.message ?? "GitHub error.");
-  return json.data as T;
+  if (!json.data) throw new GhError(502, "GitHub returned an empty response.");
+  return json.data;
 }
 
 const Q1 = `query($login:String!,$from:DateTime!,$to:DateTime!){
@@ -62,20 +103,24 @@ const Q2 = `query($owner:String!,$name:String!,$id:ID!,$since:GitTimestamp!,$unt
 
 const hourLabel = (h: number) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;
 const pctOf = (n: number) => (n < 50 ? 20 : n < 200 ? 50 : n < 500 ? 70 : n < 1000 ? 85 : n < 2000 ? 93 : 97);
+const parseUtcHour = (iso: string): number | null => {
+  const hr = Number(String(iso).slice(11, 13));
+  return Number.isInteger(hr) && hr >= 0 && hr < 24 ? hr : null;
+};
 
 async function fetchWrap(login: string, year: number): Promise<Wrap> {
   const from = `${year}-01-01T00:00:00Z`;
   const to = `${year}-12-31T23:59:59Z`;
-  const d = await gql<any>(Q1, { login, from, to });
+  const d = await gql<Q1Result>(Q1, { login, from, to });
   const u = d?.user;
   if (!u) throw new GhError(404, "User not found.");
   const cc = u.contributionsCollection;
 
   // Calendar-based stats
   const calendar = cc.contributionCalendar.weeks
-    .flatMap((w: any) => w.contributionDays)
-    .filter((x: any) => x.date.startsWith(String(year)))
-    .map((x: any) => ({ date: x.date, count: x.contributionCount, weekday: x.weekday }));
+    .flatMap((w) => w.contributionDays)
+    .filter((x) => x.date.startsWith(String(year)))
+    .map((x) => ({ date: x.date, count: x.contributionCount, weekday: x.weekday }));
   const months: number[] = Array(12).fill(0);
   const weekdays: number[] = Array(7).fill(0);
   let busiest = { date: `${year}-01-01`, count: 0 };
@@ -96,8 +141,8 @@ async function fetchWrap(login: string, year: number): Promise<Wrap> {
 
   // Repos and languages (weighted by commit contributions)
   const repoRows = cc.commitContributionsByRepository
-    .map((r: any) => ({ name: r.repository.nameWithOwner, commits: r.contributions.totalCount, language: r.repository.primaryLanguage?.name ?? null }))
-    .sort((a: any, b: any) => b.commits - a.commits);
+    .map((r) => ({ name: r.repository.nameWithOwner, commits: r.contributions.totalCount, language: r.repository.primaryLanguage?.name ?? null }))
+    .sort((a, b) => b.commits - a.commits);
   const langMap = new Map<string, number>();
   let langTotal = 0;
   for (const r of repoRows) {
@@ -113,23 +158,24 @@ async function fetchWrap(login: string, year: number): Promise<Wrap> {
 
   // Commit sampling for hours, messages and lines (default branch, top 6 repos, up to 100 commits each)
   const sampled = await Promise.all(
-    repoRows.slice(0, 6).map(async (r: any) => {
+    repoRows.slice(0, 6).map(async (r) => {
       const [owner, name] = r.name.split("/");
       try {
-        const h = await gql<any>(Q2, { owner, name, id: u.id, since: from, until: to });
-        return (h?.repository?.defaultBranchRef?.target?.history?.nodes ?? []).map((n: any) => ({ ...n, repo: r.name }));
+        const h = await gql<Q2Result>(Q2, { owner, name, id: u.id, since: from, until: to });
+        return (h?.repository?.defaultBranchRef?.target?.history?.nodes ?? []).map((n) => ({ ...n, repo: r.name }));
       } catch {
         return [];
       }
     })
   );
-  const commits: any[] = sampled.flat();
+  const commits: SampledCommit[] = sampled.flat();
 
   const hours: number[] = Array(24).fill(0);
   let additions = 0, deletions = 0, fixCount = 0;
   const freq = new Map<string, number>();
   for (const c of commits) {
-    hours[+String(c.committedDate).slice(11, 13) || 0]++;
+    const hr = parseUtcHour(c.committedDate);
+    if (hr !== null) hours[hr]++;
     additions += c.additions || 0;
     deletions += c.deletions || 0;
     const first = String(c.message).split("\n")[0].toLowerCase();
@@ -140,7 +186,10 @@ async function fetchWrap(login: string, year: number): Promise<Wrap> {
   const peakHour = hours.indexOf(Math.max(...hours));
   const topWords = Array.from(freq.entries()).sort((a, b) => b[1] - a[1]);
 
-  const night = commits.filter((c) => +String(c.committedDate).slice(11, 13) <= 4 && String(c.message).trim().length > 3);
+  const night = commits.filter((c) => {
+    const hr = parseUtcHour(c.committedDate);
+    return hr !== null && (hr >= 22 || hr <= 4) && String(c.message).trim().length > 3;
+  });
   const pool = (night.length ? night : commits).filter((c) => String(c.message).trim());
   pool.sort((a, b) => String(a.message).length - String(b.message).length);
   const pick = pool[0];
@@ -182,7 +231,8 @@ async function fetchWrap(login: string, year: number): Promise<Wrap> {
         : null,
     },
   };
-  return { ...base, persona: persona(base), twins: findTwins({ ...base, persona: persona(base) }) };
+  const p = persona(base);
+  return { ...base, persona: p, twins: findTwins({ ...base, persona: p }) };
 }
 
 function persona(w: Omit<Wrap, "persona" | "twins">): Wrap["persona"] {

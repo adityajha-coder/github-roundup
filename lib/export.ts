@@ -112,6 +112,13 @@ export function getSummaryTheme(bg: string): SummaryTheme {
   };
 }
 
+function resolveFonts(): { mono: string; wide: string } {
+  const cs = getComputedStyle(document.body);
+  const mono = cs.getPropertyValue("--font-mono").trim() || "monospace";
+  const wide = cs.getPropertyValue("--font-wide").trim() || "system-ui, -apple-system, sans-serif";
+  return { mono, wide };
+}
+
 function drawTile(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -122,6 +129,7 @@ function drawTile(
   value: string,
   color: string,
   theme: SummaryTheme,
+  fonts: { mono: string; wide: string },
   small = false,
 ) {
   ctx.save();
@@ -134,16 +142,20 @@ function drawTile(
   ctx.stroke();
 
   ctx.fillStyle = theme.labelColor;
-  ctx.font = "700 24px monospace";
+  ctx.font = `700 24px ${fonts.mono}`;
   ctx.fillText(label.toUpperCase(), x + 32, y + 48);
 
   ctx.fillStyle = color;
-  ctx.font = `900 ${small ? 42 : 70}px system-ui, -apple-system, sans-serif`;
+  ctx.font = `900 ${small ? 42 : 70}px ${fonts.wide}`;
   ctx.fillText(value, x + 32, y + (small ? 116 : 136), w - 64);
   ctx.restore();
 }
 
 export async function renderSummaryPng(wrap: Wrap, bg: string): Promise<Blob | null> {
+  if (document.fonts?.ready) {
+    await document.fonts.ready.catch(() => undefined);
+  }
+  const fonts = resolveFonts();
   const W = 1080;
   const H = 1920;
   const canvas = document.createElement("canvas");
@@ -160,7 +172,7 @@ export async function renderSummaryPng(wrap: Wrap, bg: string): Promise<Blob | n
 
   // Top pill
   const pillText = `@${wrap.login} / ${wrap.year}`.toUpperCase();
-  ctx.font = "700 28px monospace";
+  ctx.font = `700 28px ${fonts.mono}`;
   const pillW = ctx.measureText(pillText).width + 76;
   const pillX = (W - pillW) / 2;
   ctx.beginPath();
@@ -175,7 +187,7 @@ export async function renderSummaryPng(wrap: Wrap, bg: string): Promise<Blob | n
 
   // Header + Avatar
   ctx.fillStyle = theme.sub;
-  ctx.font = "500 34px monospace";
+  ctx.font = `500 34px ${fonts.mono}`;
   ctx.fillText("GitHub-RoundUp", 76, 280);
 
   if (theme.holoTitle) {
@@ -188,7 +200,7 @@ export async function renderSummaryPng(wrap: Wrap, bg: string): Promise<Blob | n
   } else {
     ctx.fillStyle = theme.titleColor;
   }
-  ctx.font = "900 78px system-ui, -apple-system, sans-serif";
+  ctx.font = `900 78px ${fonts.wide}`;
   const words = wrap.persona.type.split(" ");
   let line = "";
   let ty = 370;
@@ -228,7 +240,7 @@ export async function renderSummaryPng(wrap: Wrap, bg: string): Promise<Blob | n
   let y = 560;
 
   // Contributions tile + monthly bars
-  drawTile(ctx, gx, y, gw, 210, "Contributions", fmt(wrap.totals.contributions), theme.values.contributions, theme);
+  drawTile(ctx, gx, y, gw, 210, "Contributions", fmt(wrap.totals.contributions), theme.values.contributions, theme, fonts);
   const mxM = Math.max(1, ...wrap.months);
   const bx0 = gx + gw - 32 - 380;
   const by0 = y + 184;
@@ -241,14 +253,14 @@ export async function renderSummaryPng(wrap: Wrap, bg: string): Promise<Blob | n
   });
 
   y += 232;
-  drawTile(ctx, gx, y, colW, 190, "Peak hour", wrap.hasHours ? hour(wrap.peakHour) : "n/a", theme.values.peakHour, theme);
-  drawTile(ctx, gx + colW + 22, y, colW, 190, "Streak", `${wrap.streak.longest} days`, theme.values.streak, theme);
+  drawTile(ctx, gx, y, colW, 190, "Peak hour (UTC)", wrap.hasHours ? hour(wrap.peakHour) : "n/a", theme.values.peakHour, theme, fonts);
+  drawTile(ctx, gx + colW + 22, y, colW, 190, "Streak", `${wrap.streak.longest} days`, theme.values.streak, theme, fonts);
 
   y += 212;
   const topLang = wrap.languages[0]?.name ?? "n/a";
   const topRepo = wrap.repos[0]?.name.split("/")[1] ?? "n/a";
-  drawTile(ctx, gx, y, colW, 170, "Top language", topLang, theme.values.topLang, theme, true);
-  drawTile(ctx, gx + colW + 22, y, colW, 170, "Top repo", topRepo, theme.values.topRepo, theme, true);
+  drawTile(ctx, gx, y, colW, 170, "Top language", topLang, theme.values.topLang, theme, fonts, true);
+  drawTile(ctx, gx + colW + 22, y, colW, 170, "Top repo", topRepo, theme.values.topRepo, theme, fonts, true);
 
   y += 192;
   drawTile(
@@ -261,6 +273,7 @@ export async function renderSummaryPng(wrap: Wrap, bg: string): Promise<Blob | n
     `${dateLabel(wrap.busiest.date)} · ${wrap.busiest.count} contributions`,
     theme.values.busiest,
     theme,
+    fonts,
     true,
   );
 

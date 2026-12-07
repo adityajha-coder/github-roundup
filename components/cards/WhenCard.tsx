@@ -52,7 +52,7 @@ export default function WhenCard({ wrap }: CardProps) {
         ))}
       </div>
       <div className="mt-[1.5cqw] flex justify-between font-mono text-[2.8cqw] text-white/70"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
-      <Rise i={6} className="mt-[3cqw] font-mono text-[3.2cqw] text-white/85">Weekdays {100 - weekend}% · Weekends {weekend}%</Rise>
+      <Rise i={6} className="mt-[3cqw] font-mono text-[3.2cqw] text-white/85">Weekdays {100 - weekend}% · Weekends {weekend}% · Hours in UTC</Rise>
     </Shell>
   );
 }
