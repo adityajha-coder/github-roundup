@@ -1,6 +1,7 @@
 "use client";
 
-import { type CardProps, CardTitle, dateLabel, fmt, Rise, Shell, WIDE } from "./shared";
+import { motion } from "framer-motion";
+import { type CardProps, dateLabel, fmt, Rise, Shell, WIDE } from "./shared";
 
 export default function CommitsCard({ wrap }: CardProps) {
   const m = wrap.messages;
@@ -8,9 +9,55 @@ export default function CommitsCard({ wrap }: CardProps) {
   const size = Math.min(40, 78 / (word.length * 0.72));
   const strip = (m.words.length ? m.words : ["fix", "wip", "update"]).join("  /  ") + "  /  ";
   return (
-    <Shell bg="#e63946">
-      <CardTitle>Commit messages</CardTitle>
-      <Rise i={1} className={`${WIDE} mt-[10cqw] whitespace-nowrap font-black leading-none tracking-[-.04em] text-lime`}>
+    <Shell
+      bg="#e63946"
+      renderIntro={(stage) =>
+        stage === 0 ? (
+          <div className="flex flex-1 flex-col items-start pt-[12cqw]">
+            <motion.div
+              initial={{ opacity: 0, rotate: -6, y: 16 }}
+              animate={{ opacity: 1, rotate: -2, y: 0 }}
+              transition={{ duration: 0.38 }}
+              className="glass rounded-[2.4cqw] px-[3.6cqw] py-[2cqw] font-mono text-[3cqw] font-bold text-white/90"
+            >
+              $ git commit -m &quot;...&quot;
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08, duration: 0.42 }}
+              className={`${WIDE} mt-[5cqw] text-[8.8cqw] font-black leading-[1.06] tracking-[-.025em] text-white`}
+            >
+              Commit messages
+              <br />
+              never lie.
+            </motion.div>
+          </div>
+        ) : (
+          <div className="flex flex-1 flex-col justify-end pb-[10cqw]">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.38 }}
+              className={`${WIDE} mb-[6cqw] text-[8.8cqw] font-black leading-[1.06] tracking-[-.025em] text-[#ffc24a]`}
+            >
+              We read between
+              <br />
+              <span className="text-white">the lines.</span>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+              className="-mx-[7cqw] border-y-[.4cqw] border-white bg-[#111] px-[7cqw] py-[2cqw] font-mono text-[3.4cqw] font-bold uppercase tracking-[.16em] text-lime"
+            >
+              FIX · WIP · REFACTOR · UPDATE · SHIP
+            </motion.div>
+          </div>
+        )
+      }
+    >
+      <Rise i={1} className={`${WIDE} mt-[8cqw] whitespace-nowrap font-black leading-none tracking-[-.04em] text-lime`}>
         <span style={{ fontSize: `${size}cqw` }}>{word}</span>
       </Rise>
       <Rise i={2} className={`${WIDE} mt-[3cqw] text-[5.4cqw] font-extrabold leading-tight`}>

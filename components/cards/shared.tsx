@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useEffect, useState } from "react";
-import { animate, motion } from "framer-motion";
+import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
 import type { Mascot as MascotKey, Wrap } from "@/lib/types";
 import { EMOJI } from "@/lib/mascots";
 
@@ -15,8 +15,38 @@ export const hour = (h: number) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;
 export const dateLabel = (s: string) => `${MON[+s.slice(5, 7) - 1]} ${+s.slice(8, 10)}`;
 export const WIDE = "font-wide [font-stretch:125%]";
 
-export function Shell({ bg = "#0b0708", holo = false, children }: { bg?: string; holo?: boolean; children: ReactNode }) {
+const INTRO_BEAT_MS = 1350;
+
+export function Shell({
+  bg = "#0b0708",
+  holo = false,
+  renderIntro,
+  children,
+}: {
+  bg?: string;
+  holo?: boolean;
+  renderIntro?: (stage: 0 | 1) => ReactNode;
+  children: ReactNode;
+}) {
   const [prevBg, setPrevBg] = useState(bg);
+  const reduce = useReducedMotion();
+  const hasIntro = Boolean(renderIntro) && !reduce;
+  const [stage, setStage] = useState<0 | 1 | 2>(hasIntro ? 0 : 2);
+
+  useEffect(() => {
+    if (!hasIntro) {
+      setStage(2);
+      return;
+    }
+    setStage(0);
+    const t1 = window.setTimeout(() => setStage(1), INTRO_BEAT_MS);
+    const t2 = window.setTimeout(() => setStage(2), INTRO_BEAT_MS * 2);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [hasIntro]);
+
   return (
     <section className="absolute inset-0 overflow-hidden" style={{ background: prevBg }}>
       {bg !== prevBg && (
@@ -37,7 +67,32 @@ export function Shell({ bg = "#0b0708", holo = false, children }: { bg?: string;
         </>
       )}
       <i className="grain pointer-events-none absolute inset-0" />
-      <div className="relative z-10 flex h-full flex-col px-[7cqw] pb-[7cqw] pt-[11cqw]">{children}</div>
+      <div className="relative z-10 flex h-full flex-col px-[7cqw] pb-[7cqw] pt-[11cqw]">
+        <AnimatePresence mode="wait">
+          {stage < 2 && renderIntro ? (
+            <motion.div
+              key={`beat-${stage}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.28 }}
+              className="flex h-full flex-col"
+            >
+              {renderIntro(stage === 0 ? 0 : 1)}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="card-body"
+              initial={hasIntro ? { opacity: 0, y: 16 } : false}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+              className="flex h-full flex-col"
+            >
+              {children}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </section>
   );
 }
@@ -47,20 +102,6 @@ export function Pill({ children, color }: { children: ReactNode; color?: string 
     <div
       className="self-center rounded-full border-[.4cqw] border-white/85 px-[3.6cqw] py-[1.5cqw] font-mono text-[2.7cqw] font-bold uppercase tracking-[.12em] text-white"
       style={color ? { borderColor: color, color } : undefined}
-    >
-      {children}
-    </div>
-  );
-}
-
-export function CardTitle({ children, color = "#ffffff" }: { children: ReactNode; color?: string }) {
-  return (
-    <div
-      className={`${WIDE} self-center whitespace-nowrap text-center text-[5.2cqw] font-black leading-[1.05] tracking-[-.01em]`}
-      style={{
-        WebkitTextFillColor: "transparent",
-        WebkitTextStroke: `.3cqw ${color}`,
-      }}
     >
       {children}
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { type CardProps, CardTitle, fmt, Rise, Shell, WIDE } from "./shared";
+import { type CardProps, fmt, Rise, Shell, WIDE } from "./shared";
 
 const ACCENTS = ["#ff4fa3", "#5ff0d0", "#ffb400", "#ff8a6b"];
 
@@ -15,10 +15,66 @@ export default function LanguageCard({ wrap }: CardProps) {
   const barPalette = ["#c6ff3a", ...ACCENTS];
 
   return (
-    <Shell bg="#5b21b6">
-      <CardTitle>Language of the year</CardTitle>
-
-      <Rise i={1} className="mt-[6cqw] flex items-center justify-between gap-[2cqw]">
+    <Shell
+      bg="#5b21b6"
+      renderIntro={(stage) =>
+        stage === 0 ? (
+          <div className="flex flex-1 flex-col items-start justify-center">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+              className="rounded-[1.6cqw] border border-white/20 bg-black/35 px-[3.2cqw] py-[1.4cqw] font-mono text-[2.8cqw] font-bold text-[#5ff0d0]"
+            >
+              ~/git $ detect-lang
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08, duration: 0.4 }}
+              className={`${WIDE} mt-[4cqw] text-[8.2cqw] font-extrabold leading-[1.08] tracking-[-.025em] text-white`}
+            >
+              You spoke a few
+              <br />
+              languages this year.
+            </motion.div>
+            <div className="mt-[5cqw] flex gap-[2.2cqw] font-mono text-[3cqw] font-bold">
+              {[
+                ["{ }", "#ff4fa3"],
+                ["< />", "#5ff0d0"],
+                ["fn()", "#ffb400"],
+                ["=>", "#ff8a6b"],
+              ].map(([tok, col], i) => (
+                <motion.span
+                  key={tok}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.14 + i * 0.06, duration: 0.3 }}
+                  className="rounded-[1.4cqw] border border-white/15 bg-white/10 px-[2.6cqw] py-[1.2cqw]"
+                  style={{ color: col }}
+                >
+                  {tok}
+                </motion.span>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-1 flex-col items-start justify-center">
+            <motion.div
+              initial={{ opacity: 0, y: 26, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.42, ease: [0.2, 0.8, 0.2, 1] }}
+              className={`${WIDE} holotxt text-[10cqw] font-black leading-[1.06] tracking-[-.03em]`}
+            >
+              But one ran
+              <br />
+              the whole show.
+            </motion.div>
+          </div>
+        )
+      }
+    >
+      <Rise i={1} className="mt-[3cqw] flex items-center justify-between gap-[2cqw]">
         <span className="font-mono text-[2.6cqw] font-bold uppercase tracking-[.14em] text-white/80">
           #01 Top Language
         </span>

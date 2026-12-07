@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { getSummaryTheme, renderSummaryPng } from "@/lib/export";
 import { Avatar, type CardProps, dateLabel, fmt, hour, Pill, Rise, Shell, Tile, WIDE } from "./shared";
 
@@ -70,8 +71,48 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
     }
   };
 
+  const frameColor = theme.darkInk ? "#111111" : "#ffffff";
+
   return (
-    <Shell bg={bg}>
+    <Shell
+      bg={bg}
+      renderIntro={(stage) => (
+        <div className="relative flex flex-1 flex-col items-center justify-center px-[4cqw] text-center">
+          <i className="absolute left-0 top-[4cqw] h-[6cqw] w-[6cqw] border-l-[.6cqw] border-t-[.6cqw]" style={{ borderColor: frameColor }} />
+          <i className="absolute right-0 top-[4cqw] h-[6cqw] w-[6cqw] border-r-[.6cqw] border-t-[.6cqw]" style={{ borderColor: frameColor }} />
+          <i className="absolute bottom-[4cqw] left-0 h-[6cqw] w-[6cqw] border-b-[.6cqw] border-l-[.6cqw]" style={{ borderColor: frameColor }} />
+          <i className="absolute bottom-[4cqw] right-0 h-[6cqw] w-[6cqw] border-b-[.6cqw] border-r-[.6cqw]" style={{ borderColor: frameColor }} />
+          {stage === 0 ? (
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.38 }}
+            >
+              <div className="font-mono text-[3cqw] font-bold uppercase tracking-[.18em]" style={{ color: theme.sub }}>
+                @{wrap.login} · {wrap.year}
+              </div>
+              <div className={`${WIDE} mt-[3cqw] text-[8.4cqw] font-extrabold leading-[1.08]`} style={{ color: theme.titleColor }}>
+                That was your
+                <br />
+                year on GitHub.
+              </div>
+            </motion.div>
+          ) : (
+            <motion.div
+              initial={{ opacity: 0, scale: 1.12 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className={`${WIDE} ${theme.holoTitle ? "holotxt" : ""} text-[9.2cqw] font-black leading-[1.06] tracking-[-.025em]`}
+              style={!theme.holoTitle ? { color: theme.titleColor } : undefined}
+            >
+              Here&apos;s the poster
+              <br />
+              to prove it.
+            </motion.div>
+          )}
+        </div>
+      )}
+    >
       <Pill color={theme.pill}>@{wrap.login} / {wrap.year}</Pill>
       <Rise i={1} className="mt-[4cqw] flex items-center gap-[3cqw]">
         <div className="min-w-0 flex-1">
