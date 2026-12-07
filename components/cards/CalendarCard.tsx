@@ -93,9 +93,9 @@ export default function CalendarCard({ wrap }: CardProps) {
           </span>
         </div>
         <div>
-          Busiest day: {dateLabel(wrap.busiest.date)},{" "}
+          Busiest day:{" "}
           <span className="inline-block bg-lime px-[.8cqw] py-[.2cqw] font-bold text-[#111]">
-            {wrap.busiest.count} contributions
+            {dateLabel(wrap.busiest.date)}, {wrap.busiest.count} contributions
           </span>
         </div>
       </Rise>

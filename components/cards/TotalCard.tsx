@@ -55,28 +55,30 @@ export default function TotalCard({ wrap }: CardProps) {
       }
     >
       <Sticker className="right-[6cqw] top-[14cqw]">TOP {Math.max(1, 100 - wrap.percentile)}%</Sticker>
-      <Rise i={1} className={`${WIDE} mt-[12cqw] text-[5.4cqw] font-extrabold text-white`}>You made</Rise>
+      <Rise i={1} className={`${WIDE} mt-[13cqw] text-[5.4cqw] font-extrabold text-white`}>You made</Rise>
       <Rise i={2} className={`${WIDE} mt-[3cqw] whitespace-nowrap font-black leading-none tracking-[-.04em] text-lime`}>
         <span style={{ fontSize: `${size}cqw` }}><Count to={t.contributions} /></span>
       </Rise>
-      <Rise i={3} className={`${WIDE} mt-[2cqw] text-[5.4cqw] font-extrabold text-white`}>contributions.</Rise>
-      <Rise i={4} className={`${WIDE} mt-[3cqw] text-[5.4cqw] font-extrabold leading-tight`}>
+      <Rise i={3} className={`${WIDE} mt-[2.5cqw] text-[5.4cqw] font-extrabold text-white`}>contributions.</Rise>
+      <Rise i={4} className={`${WIDE} mt-[5cqw] text-[5.4cqw] font-extrabold leading-tight`}>
         {wrap.percentile >= 50 ? `More than ${wrap.percentile}% of developers.` : "Every contribution counts."}
       </Rise>
-      <Rise i={5} className="mt-[4cqw] font-mono text-[3.2cqw]">
-        <div className="flex flex-col items-start gap-[1.4cqw]">
+      <Rise i={5} className="my-auto pt-[5cqw] font-mono text-[4.2cqw]">
+        <div className="flex flex-col items-start gap-[2.2cqw]">
           {[
             `${fmt(t.commits)} ${t.commits === 1 ? "commit" : "commits"}`,
             `${fmt(t.prs)} ${t.prs === 1 ? "PR" : "PRs"}`,
             `${fmt(t.reviews)} ${t.reviews === 1 ? "review" : "reviews"}`,
             `${fmt(t.issues)} ${t.issues === 1 ? "issue" : "issues"}`,
           ].map((item) => (
-            <span key={item} className="inline-block rounded-[1.4cqw] bg-lime px-[1.6cqw] py-[.45cqw] font-bold text-[#111]">
+            <span key={item} className="inline-block rounded-[1.8cqw] bg-lime px-[2.4cqw] py-[.8cqw] font-extrabold text-[#111]">
               {item}
             </span>
           ))}
         </div>
-        <div className="mt-[2.6cqw] text-[2.6cqw] text-white/55">Percentile is a rough benchmark.</div>
+      </Rise>
+      <Rise i={6} className="mt-auto pt-[3cqw] font-mono text-[2.6cqw] text-white/55">
+        Percentile is a rough benchmark.
       </Rise>
     </Shell>
   );
