@@ -1,4 +1,13 @@
 import type { Wrap } from "./types";
+import { SITE_URL } from "./site";
+
+const SITE_LABEL = (() => {
+  try {
+    return new URL(SITE_URL).hostname;
+  } catch {
+    return "git-roundup.vercel.app";
+  }
+})();
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -246,7 +255,7 @@ export async function renderSummaryPng(wrap: Wrap, bg: string): Promise<Blob | n
   // Header + Avatar
   ctx.fillStyle = theme.sub;
   ctx.font = `500 34px ${fonts.mono}`;
-  ctx.fillText("GitHub-RoundUp", 76, 280);
+  ctx.fillText(SITE_LABEL, 76, 280);
 
   if (theme.holoTitle) {
     const grad = ctx.createLinearGradient(76, 300, 720, 460);

@@ -44,7 +44,7 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `github-roundup-${wrap.login}-${wrap.year}.png`;
+      a.download = `git-roundup-${wrap.login}-${wrap.year}.png`;
       a.click();
       track("poster_saved", { username: wrap.login, theme: bg });
       setTimeout(() => URL.revokeObjectURL(url), 1000);
@@ -70,7 +70,7 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
     try {
       const blob = await renderSummaryPng(wrap, bg);
       if (blob && typeof File !== "undefined") {
-        const file = new File([blob], `github-roundup-${wrap.login}-${wrap.year}.png`, { type: "image/png" });
+        const file = new File([blob], `git-roundup-${wrap.login}-${wrap.year}.png`, { type: "image/png" });
         if (navigator.canShare?.({ files: [file] })) {
           await navigator.share({ title, url, files: [file] });
           track("wrap_shared", { kind: "wrap", username: wrap.login, theme: bg });
