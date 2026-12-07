@@ -89,13 +89,13 @@ export default function CalendarCard({ wrap }: CardProps) {
         <div>
           Longest streak:{" "}
           <span className="inline-block bg-lime px-[.8cqw] py-[.2cqw] font-bold text-[#111]">
-            {wrap.streak.longest} days
+            {wrap.streak.longest} {wrap.streak.longest === 1 ? "day" : "days"}
           </span>
         </div>
         <div>
           Busiest day:{" "}
           <span className="inline-block bg-lime px-[.8cqw] py-[.2cqw] font-bold text-[#111]">
-            {dateLabel(wrap.busiest.date)}, {wrap.busiest.count} contributions
+            {dateLabel(wrap.busiest.date)}, {wrap.busiest.count} {wrap.busiest.count === 1 ? "contribution" : "contributions"}
           </span>
         </div>
       </Rise>

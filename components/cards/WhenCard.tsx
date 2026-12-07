@@ -8,13 +8,12 @@ export default function WhenCard({ wrap }: CardProps) {
   const wd = wrap.weekdays;
   const topDay = wd.indexOf(Math.max(...wd));
   const mxD = Math.max(1, ...wd);
-  const sum = wrap.hours.reduce((a, b) => a + b, 0) || 1;
-  const night = [22, 23, 0, 1, 2, 3, 4].reduce((a, h) => a + wrap.hours[h], 0) / sum;
-  const isNight = wrap.hasHours && (night > 0.35 || wrap.peakHour >= 22 || wrap.peakHour < 5);
+  const isNight = wrap.hasHours && (wrap.peakHour >= 22 || wrap.peakHour < 5);
   const line = !wrap.hasHours
     ? "Not enough public commits to find your hours."
     : isNight ? "Night coder, confirmed."
-    : wrap.peakHour < 12 ? "Early bird, confirmed."
+    : wrap.peakHour < 9 ? "Early bird, confirmed."
+    : wrap.peakHour < 12 ? "Morning shipper, confirmed."
     : wrap.peakHour < 17 ? "Afternoon shipper, confirmed."
     : "Evening shipper, confirmed.";
   const weekend = Math.round(wrap.weekendShare * 100);

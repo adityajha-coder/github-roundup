@@ -130,7 +130,7 @@ export default function ReposCard({ wrap }: CardProps) {
             </div>
             <div className="mt-[2.8cqw] flex items-baseline justify-between font-mono text-[3.1cqw] text-white/90">
               <span>
-                <b className={`${WIDE} text-[5.2cqw] font-black text-white`}>{fmt(top.commits)}</b> commits
+                <b className={`${WIDE} text-[5.2cqw] font-black text-white`}>{fmt(top.commits)}</b> {top.commits === 1 ? "commit" : "commits"}
               </span>
               {wrap.totals.commits > 0 && (
                 <span className="text-[2.7cqw] text-white/75">

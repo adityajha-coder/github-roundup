@@ -66,7 +66,9 @@ export default function CommitsCard({ wrap }: CardProps) {
         <span style={{ fontSize: `${size}cqw` }}>{word}</span>
       </Rise>
       <Rise i={2} className={`${WIDE} mt-[2.5cqw] text-[5.2cqw] font-extrabold leading-tight`}>
-        {m.topWordCount ? `Your most-used word. ${fmt(m.topWordCount)} commits used it.` : "No public commit messages found."}
+        {m.topWordCount
+          ? `Your most-used word. ${fmt(m.topWordCount)} ${m.topWordCount === 1 ? "commit" : "commits"} used it.`
+          : "No public commit messages found."}
       </Rise>
       {m.standout && (
         <>
@@ -112,7 +114,7 @@ export default function CommitsCard({ wrap }: CardProps) {
               <div className="h-full flex-1 bg-[#111]/20" />
             </div>
             <div className="mt-[2cqw] flex items-center justify-between font-mono text-[2.6cqw] font-bold text-[#111]/85">
-              <span>Net {net >= 0 ? "+" : "-"}{fmt(Math.abs(net))} lines</span>
+              <span>Net {net >= 0 ? "+" : "-"}{fmt(Math.abs(net))} {Math.abs(net) === 1 ? "line" : "lines"}</span>
               <span>{fixPct}% fix commits</span>
             </div>
           </div>

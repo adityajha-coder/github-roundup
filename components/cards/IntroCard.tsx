@@ -70,8 +70,8 @@ export default function IntroCard({ wrap }: CardProps) {
         )
       }
     >
-      <Pill>GitHub-RoundUp</Pill>
-      <Rise i={1} className="mt-[8cqw] self-center">
+      <Pill className="mt-[3.5cqw]">GitHub-RoundUp</Pill>
+      <Rise i={1} className="mt-[6cqw] self-center">
         <Avatar src={wrap.avatarUrl} login={wrap.login} size="22cqw" square />
       </Rise>
       <Rise i={2} className={`${WIDE} mt-[5cqw] text-[27cqw] font-black leading-none tracking-[-.04em] text-lime`}>{wrap.year}</Rise>

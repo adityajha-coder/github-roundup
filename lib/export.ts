@@ -23,6 +23,7 @@ export type SummaryTheme = {
   titleColor: string;
   tileBg: string;
   labelColor: string;
+  heatmap: readonly [string, string, string, string, string];
   values: {
     contributions: string;
     peakHour: string;
@@ -65,6 +66,7 @@ export function getSummaryTheme(bg: string): SummaryTheme {
       titleColor: "#111111",
       tileBg: "rgba(255, 255, 255, 0.48)",
       labelColor: "rgba(17, 17, 17, 0.65)",
+      heatmap: ["#e6e1d2", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
       values: LIGHT_INK_VALUES,
     };
   }
@@ -77,6 +79,13 @@ export function getSummaryTheme(bg: string): SummaryTheme {
       titleColor: "#ffffff",
       tileBg: "rgba(255, 255, 255, 0.14)",
       labelColor: "rgba(255, 255, 255, 0.85)",
+      heatmap: [
+        "rgba(255, 255, 255, 0.14)",
+        "rgba(255, 255, 255, 0.34)",
+        "rgba(255, 255, 255, 0.56)",
+        "rgba(255, 255, 255, 0.78)",
+        "#ffffff",
+      ],
       values: {
         contributions: "#ffffff",
         peakHour: "#ffffff",
@@ -97,6 +106,13 @@ export function getSummaryTheme(bg: string): SummaryTheme {
       titleColor: "#111111",
       tileBg: "rgba(255, 255, 255, 0.22)",
       labelColor: "rgba(17, 17, 17, 0.72)",
+      heatmap: [
+        "rgba(17, 17, 17, 0.10)",
+        "rgba(17, 17, 17, 0.28)",
+        "rgba(17, 17, 17, 0.50)",
+        "rgba(17, 17, 17, 0.74)",
+        "#111111",
+      ],
       values: LIGHT_INK_VALUES,
     };
   }
@@ -108,6 +124,7 @@ export function getSummaryTheme(bg: string): SummaryTheme {
     titleColor: "#ffffff",
     tileBg: "rgba(255, 255, 255, 0.14)",
     labelColor: "rgba(255, 255, 255, 0.8)",
+    heatmap: ["rgba(255, 255, 255, 0.08)", "#0e4429", "#006d32", "#26a641", "#39d353"],
     values: DEFAULT_DARK_VALUES,
   };
 }
@@ -117,6 +134,44 @@ function resolveFonts(): { mono: string; wide: string } {
   const mono = cs.getPropertyValue("--font-mono").trim() || "monospace";
   const wide = cs.getPropertyValue("--font-wide").trim() || "system-ui, -apple-system, sans-serif";
   return { mono, wide };
+}
+
+function drawLogo(ctx: CanvasRenderingContext2D, x: number, y: number, size: number) {
+  const s = size / 64;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+
+  ctx.beginPath();
+  ctx.roundRect(4, 4, 56, 56, 14);
+  ctx.fillStyle = "#111111";
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#c6ff3a";
+  ctx.stroke();
+
+  const sq = (rx: number, ry: number, col: string) => {
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.roundRect(rx, ry, 15, 15, 4);
+    ctx.fill();
+  };
+  sq(14, 14, "#3f8f0f");
+  sq(14, 35, "#7fc41f");
+  sq(35, 35, "#c6ff3a");
+
+  ctx.strokeStyle = "#c6ff3a";
+  ctx.lineWidth = 4.5;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(36, 27);
+  ctx.lineTo(48, 15);
+  ctx.moveTo(37, 15);
+  ctx.lineTo(48, 15);
+  ctx.lineTo(48, 26);
+  ctx.stroke();
+  ctx.restore();
 }
 
 function drawTile(
@@ -169,6 +224,9 @@ export async function renderSummaryPng(wrap: Wrap, bg: string): Promise<Blob | n
   // Background
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
+
+  // Top-left website logo
+  drawLogo(ctx, 76, 106, 72);
 
   // Top pill
   const pillText = `@${wrap.login} / ${wrap.year}`.toUpperCase();
@@ -254,7 +312,7 @@ export async function renderSummaryPng(wrap: Wrap, bg: string): Promise<Blob | n
 
   y += 232;
   drawTile(ctx, gx, y, colW, 190, "Peak hour (UTC)", wrap.hasHours ? hour(wrap.peakHour) : "n/a", theme.values.peakHour, theme, fonts);
-  drawTile(ctx, gx + colW + 22, y, colW, 190, "Streak", `${wrap.streak.longest} days`, theme.values.streak, theme, fonts);
+  drawTile(ctx, gx + colW + 22, y, colW, 190, "Streak", `${wrap.streak.longest} ${wrap.streak.longest === 1 ? "day" : "days"}`, theme.values.streak, theme, fonts);
 
   y += 212;
   const topLang = wrap.languages[0]?.name ?? "n/a";
@@ -270,12 +328,99 @@ export async function renderSummaryPng(wrap: Wrap, bg: string): Promise<Blob | n
     gw,
     190,
     "Busiest day",
-    `${dateLabel(wrap.busiest.date)} · ${wrap.busiest.count} contributions`,
+    `${dateLabel(wrap.busiest.date)} · ${wrap.busiest.count} ${wrap.busiest.count === 1 ? "contribution" : "contributions"}`,
     theme.values.busiest,
     theme,
     fonts,
     true,
   );
+  // Github head
+  y += 236;
+  ctx.save();
+  const activeDays = wrap.calendar.filter((d) => d.count > 0).length;
+  ctx.fillStyle = theme.labelColor;
+  ctx.font = `700 24px ${fonts.mono}`;
+  ctx.fillText("CONTRIBUTION HEATMAP", gx, y + 24);
+  ctx.textAlign = "right";
+  ctx.fillText(`${fmt(activeDays)} ACTIVE DAYS`, gx + gw, y + 24);
+  ctx.textAlign = "left";
+
+  const days = wrap.calendar;
+  if (days.length > 0) {
+    const startPad = days[0].weekday;
+    const cols = Math.max(1, Math.floor((startPad + days.length - 1) / 7) + 1);
+    const gap = 4;
+    const cell = Math.min(14, (gw - (cols - 1) * gap) / cols);
+    const gridW = cols * cell + (cols - 1) * gap;
+    const startX = gx + (gw - gridW) / 2;
+    const startY = y + 52;
+    const mx = Math.max(1, ...days.map((d) => d.count));
+
+    days.forEach((d, i) => {
+      const slot = startPad + i;
+      const col = Math.floor(slot / 7);
+      const row = d.weekday;
+      const level = d.count === 0 ? 0 : Math.min(4, Math.ceil((d.count / mx) * 4));
+      ctx.fillStyle = theme.heatmap[level];
+      ctx.beginPath();
+      ctx.roundRect(startX + col * (cell + gap), startY + row * (cell + gap), cell, cell, 3);
+      ctx.fill();
+    });
+  }
+  ctx.restore();
+
+  // Export-only bottom box: "GitHub Wrapped 2026" in theme green with bold black borders & random floating lines
+  const bx = gx;
+  const by = 1672;
+  const bw = gw;
+  const bh = 136;
+  const br = 28;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(bx + 10, by + 10, bw, bh, br);
+  ctx.fillStyle = "#111111";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.roundRect(bx, by, bw, bh, br);
+  ctx.fillStyle = "#c6ff3a";
+  ctx.fill();
+
+  ctx.save();
+  ctx.clip();
+  for (let i = 0; i < 16; i++) {
+    const lx = bx + Math.random() * bw;
+    const ly = by + Math.random() * bh;
+    const len = 36 + Math.random() * 88;
+    const ang = (Math.random() - 0.5) * 0.7;
+    ctx.strokeStyle = i % 2 === 0 ? "rgba(17, 17, 17, 0.14)" : "rgba(17, 17, 17, 0.24)";
+    ctx.lineWidth = 3 + Math.random() * 3;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(lx - (Math.cos(ang) * len) / 2, ly - (Math.sin(ang) * len) / 2);
+    ctx.lineTo(lx + (Math.cos(ang) * len) / 2, ly + (Math.sin(ang) * len) / 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  ctx.beginPath();
+  ctx.roundRect(bx, by, bw, bh, br);
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = "#111111";
+  ctx.stroke();
+
+  const footerText = `GitHub Wrapped ${wrap.year}`;
+  ctx.font = `italic 700 58px "Brush Script MT", "Segoe Script", "Snell Roundhand", "Apple Chancery", cursive`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = "#c6ff3a";
+  ctx.strokeText(footerText, W / 2, by + bh / 2 + 2);
+  ctx.fillStyle = "#111111";
+  ctx.fillText(footerText, W / 2, by + bh / 2 + 2);
+  ctx.restore();
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/png"));
 }

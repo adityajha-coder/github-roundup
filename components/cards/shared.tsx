@@ -3,7 +3,6 @@
 import { ReactNode, useEffect, useState } from "react";
 import { AnimatePresence, animate, motion, useReducedMotion } from "framer-motion";
 import type { Mascot as MascotKey, Wrap } from "@/lib/types";
-import { EMOJI } from "@/lib/mascots";
 
 export type CardProps = { wrap: Wrap; onReplay: () => void };
 
@@ -97,10 +96,10 @@ export function Shell({
   );
 }
 
-export function Pill({ children, color }: { children: ReactNode; color?: string }) {
+export function Pill({ children, color, className = "" }: { children: ReactNode; color?: string; className?: string }) {
   return (
     <div
-      className="self-center rounded-full border-[.4cqw] border-white/85 px-[3.6cqw] py-[1.5cqw] font-mono text-[2.7cqw] font-bold uppercase tracking-[.12em] text-white"
+      className={`self-center rounded-full border-[.4cqw] border-white/85 px-[3.6cqw] py-[1.5cqw] font-mono text-[2.7cqw] font-bold uppercase tracking-[.12em] text-white ${className}`}
       style={color ? { borderColor: color, color } : undefined}
     >
       {children}
@@ -148,21 +147,12 @@ export function Avatar({ src, login, size, square = false }: { src: string; logi
 }
 
 export function Mascot({ k, size }: { k: MascotKey; size: string }) {
-  // Drop public/mascots/<key>.png and it replaces the emoji automatically. Static on purpose.
-  const [ok, setOk] = useState(false);
   return (
     <div
       className="grid aspect-square place-items-center rounded-full bg-[radial-gradient(circle_at_35%_30%,rgba(255,255,255,.38),rgba(255,255,255,.06)_70%)] shadow-[inset_0_0_0_1px_rgba(255,255,255,.35),0_2cqw_4cqw_rgba(0,0,0,.3)]"
-      style={{ width: size, fontSize: `calc(${size} * .6)`, lineHeight: 1 }}
+      style={{ width: size }}
     >
-      {!ok && <span>{EMOJI[k]}</span>}
-      <img
-        src={`/mascots/${k}.png`}
-        alt=""
-        onLoad={() => setOk(true)}
-        onError={() => setOk(false)}
-        className={ok ? "h-[78%] w-[78%] object-contain" : "hidden"}
-      />
+      <img src={`/mascots/${k}.png`} alt="" className="h-[78%] w-[78%] object-contain" />
     </div>
   );
 }

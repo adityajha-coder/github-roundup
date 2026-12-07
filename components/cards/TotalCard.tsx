@@ -59,7 +59,9 @@ export default function TotalCard({ wrap }: CardProps) {
       <Rise i={2} className={`${WIDE} mt-[3cqw] whitespace-nowrap font-black leading-none tracking-[-.04em] text-lime`}>
         <span style={{ fontSize: `${size}cqw` }}><Count to={t.contributions} /></span>
       </Rise>
-      <Rise i={3} className={`${WIDE} mt-[2.5cqw] text-[5.4cqw] font-extrabold text-white`}>contributions.</Rise>
+      <Rise i={3} className={`${WIDE} mt-[2.5cqw] text-[5.4cqw] font-extrabold text-white`}>
+        {t.contributions === 1 ? "contribution." : "contributions."}
+      </Rise>
       <Rise i={4} className={`${WIDE} mt-[5cqw] text-[5.4cqw] font-extrabold leading-tight`}>
         {wrap.percentile >= 50 ? `More than ${wrap.percentile}% of developers.` : "Every contribution counts."}
       </Rise>
