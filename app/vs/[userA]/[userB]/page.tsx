@@ -1,13 +1,26 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import Brand from "@/components/Brand";
 import VersusArena from "@/components/VersusArena";
 import { getWrap, GhError, isValidLogin } from "@/lib/github";
 import { compareWraps } from "@/lib/versus";
+import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-export function generateMetadata({ params }: { params: { userA: string; userB: string } }) {
-  return { title: `@${params.userA} vs @${params.userB} | GitHub-RoundUp` };
+export function generateMetadata({ params }: { params: { userA: string; userB: string } }): Metadata {
+  const { userA, userB } = params;
+  const title = `@${userA} vs @${userB}: GitHub Year Battle`;
+  const description = `See whether @${userA} or @${userB} wins the GitHub-RoundUp five-card comparison.`;
+  const url = `${SITE_URL}/vs/${encodeURIComponent(userA)}/${encodeURIComponent(userB)}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "article", title, description, url },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 export default async function VersusPage({

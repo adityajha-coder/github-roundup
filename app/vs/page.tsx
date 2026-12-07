@@ -1,9 +1,17 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import Brand from "@/components/Brand";
 import VersusSection from "@/components/VersusSection";
 
-export const metadata = {
-  title: "VS Friend | GitHub-RoundUp",
+export const metadata: Metadata = {
+  title: "VS Friend: Compare GitHub Years",
+  description: "Compare two public GitHub profiles across contributions, commits, streak, collaboration, and languages.",
+  alternates: { canonical: "/vs" },
+  openGraph: {
+    title: "VS Friend: Compare GitHub Years",
+    description: "Compare two public GitHub profiles across five GitHub year-in-review rounds.",
+    url: "/vs",
+  },
 };
 
 export default function VersusIndexPage() {

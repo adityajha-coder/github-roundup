@@ -26,9 +26,10 @@ PostHog analytics is disabled unless a project key is configured. Add these vari
 ```env
 NEXT_PUBLIC_POSTHOG_KEY=phc_your_project_api_key
 NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
+NEXT_PUBLIC_SITE_URL=https://git-roundup.vercel.app
 ```
 
-Use `https://eu.i.posthog.com` for an EU Cloud project. Events are sent through the app's `/ingest` proxy, and the app remains fully functional when the key is unset.
+Use `https://eu.i.posthog.com` for an EU Cloud project. Events are sent through the app's `/ingest` proxy, and the app remains fully functional when the key is unset. `NEXT_PUBLIC_SITE_URL` should match the public deployment URL used for canonical links and search-engine metadata.
 
 ## Scripts
 
