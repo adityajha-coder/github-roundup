@@ -7,6 +7,7 @@ import Brand from "./Brand";
 import SquaresField from "./SquaresField";
 import VersusSection from "./VersusSection";
 import { isValidLogin, normalizeLogin } from "@/lib/validate";
+import { track } from "@/lib/analytics";
 
 const HINT = "No login needed. We only read public GitHub data.";
 const YEAR = new Date().getFullYear();
@@ -54,6 +55,7 @@ export default function Hero() {
     if (!isValidLogin(v)) return setErr("That doesn’t look like a GitHub username. Use letters, numbers and single hyphens.");
     setErr("");
     setBusy(true);
+    track("wrap_searched", { username: v });
     router.push(`/u/${v}`);
   }
 

@@ -1,12 +1,13 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import Brand from "./Brand";
 import type { VersusResult } from "@/lib/versus";
 import { isValidLogin, normalizeLogin } from "@/lib/validate";
+import { track } from "@/lib/analytics";
 
 export default function VersusArena({ result }: { result: VersusResult }) {
   const router = useRouter();
@@ -18,6 +19,16 @@ export default function VersusArena({ result }: { result: VersusResult }) {
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    track("vs_viewed", {
+      userA: a.login,
+      userB: b.login,
+      winner: winner === "a" ? a.login : winner === "b" ? b.login : "tie",
+      aScore,
+      bScore,
+    });
+  }, [a.login, b.login, winner, aScore, bScore]);
+
   async function shareBattle() {
     const url = window.location.href;
     if (navigator.share) {
@@ -27,6 +38,7 @@ export default function VersusArena({ result }: { result: VersusResult }) {
           text: `${headline} across 5 GitHub cards!`,
           url,
         });
+        track("wrap_shared", { kind: "vs", userA: a.login, userB: b.login });
         return;
       } catch {
         // Fallback to clipboard when share dialog is dismissed or unavailable.
@@ -35,6 +47,7 @@ export default function VersusArena({ result }: { result: VersusResult }) {
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
+      track("wrap_shared", { kind: "vs", userA: a.login, userB: b.login });
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
       // Ignore clipboard failures in restricted contexts.
@@ -51,6 +64,7 @@ export default function VersusArena({ result }: { result: VersusResult }) {
     if (uA.toLowerCase() === uB.toLowerCase()) return setErr("Pick two different GitHub accounts to battle.");
     setErr("");
     setBusy(true);
+    track("vs_searched", { userA: uA, userB: uB, source: "arena_rematch" });
     router.push(`/vs/${uA}/${uB}`);
   }
 

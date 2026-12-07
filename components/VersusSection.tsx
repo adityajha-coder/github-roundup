@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { isValidLogin, normalizeLogin } from "@/lib/validate";
+import { track } from "@/lib/analytics";
 
 const PREVIEW_ROUNDS = [
   { num: "01", label: "Output", a: "1,847", b: "1,420", win: "a" as const, share: 57 },
@@ -41,6 +42,7 @@ export default function VersusSection({ standalone = false }: { standalone?: boo
     }
     setErr("");
     setBusy(true);
+    track("vs_searched", { userA: a, userB: b, source: standalone ? "standalone" : "home" });
     router.push(`/vs/${a}/${b}`);
   }
 

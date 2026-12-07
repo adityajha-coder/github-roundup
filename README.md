@@ -19,6 +19,17 @@ Your year on GitHub, rounded up into an interactive 10-card story and 5-card VS 
    npm run dev
    ```
 
+### Optional Analytics
+
+PostHog analytics is disabled unless a project key is configured. Add these variables to `.env` locally and to your hosting provider in production:
+
+```env
+NEXT_PUBLIC_POSTHOG_KEY=phc_your_project_api_key
+NEXT_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
+```
+
+Use `https://eu.i.posthog.com` for an EU Cloud project. Events are sent through the app's `/ingest` proxy, and the app remains fully functional when the key is unset.
+
 ## Scripts
 
 - `npm run dev` — Start the Next.js development server via `nodemon` (restarts on config/env changes while keeping Fast Refresh for app code)

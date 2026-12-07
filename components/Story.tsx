@@ -6,6 +6,7 @@ import { AnimatePresence, MotionConfig, animate, motion, useMotionValue } from "
 import type { Wrap } from "@/lib/types";
 import { CARDS } from "./cards";
 import MusicToggle from "./MusicToggle";
+import { track } from "@/lib/analytics";
 
 const DUR = 15; // seconds per card (includes 2-beat intro)
 
@@ -16,6 +17,15 @@ export default function Story({ wrap }: { wrap: Wrap }) {
   const [paused, setPaused] = useState(false);
   const progress = useMotionValue(0);
   const down = useRef(0);
+
+  useEffect(() => {
+    track("wrap_viewed", {
+      username: wrap.login,
+      year: wrap.year,
+      persona: wrap.persona.type,
+      contributions: wrap.totals.contributions,
+    });
+  }, [wrap.login, wrap.year, wrap.persona.type, wrap.totals.contributions]);
 
   const go = (d: number) => {
     setIdx((i) => {

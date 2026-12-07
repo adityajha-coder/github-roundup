@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { getSummaryTheme, renderSummaryPng } from "@/lib/export";
 import { isValidLogin, normalizeLogin } from "@/lib/validate";
+import { track } from "@/lib/analytics";
 import { Avatar, type CardProps, dateLabel, fmt, hour, Pill, Rise, Shell, Tile, WIDE } from "./shared";
 
 const SUMMARY_BGS = [
@@ -45,6 +46,7 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
       a.href = url;
       a.download = `github-roundup-${wrap.login}-${wrap.year}.png`;
       a.click();
+      track("poster_saved", { username: wrap.login, theme: bg });
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } finally {
       setSaving(false);
@@ -59,6 +61,7 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
         if (!navigator.clipboard?.writeText) return;
         await navigator.clipboard.writeText(url);
         setCopied(true);
+        track("wrap_shared", { kind: "wrap", username: wrap.login, theme: bg });
         setTimeout(() => setCopied(false), 1600);
       } catch {
         // Clipboard access may be blocked in non-secure contexts
@@ -70,11 +73,13 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
         const file = new File([blob], `github-roundup-${wrap.login}-${wrap.year}.png`, { type: "image/png" });
         if (navigator.canShare?.({ files: [file] })) {
           await navigator.share({ title, url, files: [file] });
+          track("wrap_shared", { kind: "wrap", username: wrap.login, theme: bg });
           return;
         }
       }
       if (navigator.share) {
         await navigator.share({ title, url });
+        track("wrap_shared", { kind: "wrap", username: wrap.login, theme: bg });
         return;
       }
       await copyLink();
@@ -225,6 +230,7 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
                 }
                 setVsErr("");
                 setVsBusy(true);
+                track("vs_searched", { userA: wrap.login, userB: opp, source: "summary_card" });
                 router.push(`/vs/${wrap.login}/${opp}`);
               }}
               noValidate
