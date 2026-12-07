@@ -146,7 +146,7 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
       <Pill color={theme.pill} className="mt-[4cqw]">@{wrap.login} / {wrap.year}</Pill>
       <Rise i={1} className="mt-[2.4cqw] flex items-center gap-[3cqw]">
         <div className="min-w-0 flex-1">
-          <div className="font-mono text-[3cqw]" style={{ color: theme.sub }}>GitHub-RoundUp</div>
+          <div className="font-mono text-[3cqw]" style={{ color: theme.sub }}>git-roundup.vercel.app</div>
           <div
             className={`${WIDE} ${theme.holoTitle ? "holotxt" : ""} mt-[1.4cqw] text-[7.2cqw] font-black leading-[1.04] tracking-[-.02em]`}
             style={!theme.holoTitle ? { color: theme.titleColor } : undefined}
