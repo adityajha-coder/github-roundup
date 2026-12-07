@@ -6,7 +6,7 @@ import { AnimatePresence, MotionConfig, animate, motion, useMotionValue } from "
 import type { Wrap } from "@/lib/types";
 import { CARDS } from "./cards";
 
-const DUR = 13; // seconds per card (includes 2-beat intro)
+const DUR = 15; // seconds per card (includes 2-beat intro)
 
 export default function Story({ wrap }: { wrap: Wrap }) {
   const n = CARDS.length;

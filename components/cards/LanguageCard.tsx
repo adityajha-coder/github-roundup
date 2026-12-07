@@ -11,7 +11,7 @@ export default function LanguageCard({ wrap }: CardProps) {
   const rest = L.slice(1, 5);
   const repos = wrap.repos.filter((r) => r.language === top.name).length;
   const mx = Math.max(1, top.share);
-  const nameSize = Math.min(13.5, 84 / (Math.max(1, top.name.length) * 0.64));
+  const nameSize = Math.min(12.5, 72 / (Math.max(1, top.name.length) * 0.72));
   const barPalette = ["#c6ff3a", ...ACCENTS];
 
   return (
@@ -74,11 +74,19 @@ export default function LanguageCard({ wrap }: CardProps) {
         )
       }
     >
-      <Rise i={1} className="mt-[3cqw] flex items-center justify-between gap-[2cqw]">
+      <Rise i={0} className="mt-[4.5cqw] self-center">
+        <div className="border-[.45cqw] border-[#111] bg-white px-[5.4cqw] py-[1.8cqw] text-center font-mono text-[3.8cqw] font-extrabold uppercase leading-[1.2] tracking-[.12em] text-[#111] shadow-[.8cqw_.8cqw_0_#111]">
+          Your Top 5
+          <br />
+          Languages
+        </div>
+      </Rise>
+
+      <Rise i={1} className="mt-[5.5cqw] flex items-center justify-between gap-[2cqw]">
         <span className="font-mono text-[2.6cqw] font-bold uppercase tracking-[.14em] text-white/80">
           #01 Top Language
         </span>
-        <span className="rounded-full bg-lime px-[2.6cqw] py-[.7cqw] font-mono text-[2.5cqw] font-extrabold text-[#111]">
+        <span className="rounded-full border-[.35cqw] border-[#111] bg-lime px-[2.6cqw] py-[.7cqw] font-mono text-[2.5cqw] font-extrabold text-[#111]">
           {top.share}% OF COMMITS
         </span>
       </Rise>
@@ -125,18 +133,18 @@ export default function LanguageCard({ wrap }: CardProps) {
 
       <Rise i={4} className="mt-[3.8cqw] grid grid-cols-3 gap-[2cqw]">
         {[
-          { label: "Share", value: `${top.share}%`, accent: true },
-          { label: "Commits", value: fmt(top.commits), accent: false },
-          { label: "Top repos", value: String(repos), accent: false },
+          { label: "Share", value: `${top.share}%` },
+          { label: "Commits", value: fmt(top.commits) },
+          { label: "Top repos", value: String(repos) },
         ].map((stat) => (
           <div
             key={stat.label}
-            className="glass rounded-[2.6cqw] px-[3cqw] py-[2.4cqw]"
+            className="rounded-[2.6cqw] border-[.45cqw] border-[#111] bg-lime px-[3cqw] py-[2.4cqw] text-[#111] shadow-[.6cqw_.6cqw_0_#111]"
           >
-            <div className="font-mono text-[2.2cqw] font-bold uppercase tracking-[.1em] text-white/75">
+            <div className="font-mono text-[2.2cqw] font-extrabold uppercase tracking-[.1em] text-[#111]/75">
               {stat.label}
             </div>
-            <div className={`${WIDE} mt-[1.2cqw] text-[5.4cqw] font-black leading-none ${stat.accent ? "text-lime" : "text-white"}`}>
+            <div className={`${WIDE} mt-[1.2cqw] text-[5.4cqw] font-black leading-none text-[#111]`}>
               {stat.value}
             </div>
           </div>
@@ -144,8 +152,8 @@ export default function LanguageCard({ wrap }: CardProps) {
       </Rise>
 
       {rest.length > 0 && (
-        <Rise i={5} className="glass mt-[4.2cqw] rounded-[3.2cqw] px-[3.8cqw] py-[1cqw]">
-          <div className="divide-y divide-white/15">
+        <Rise i={5} className="mt-[4.2cqw] rounded-[3.2cqw] border-[.45cqw] border-[#111] bg-lime px-[3.8cqw] py-[1cqw] text-[#111] shadow-[.8cqw_.8cqw_0_#111]">
+          <div className="divide-y divide-[#111]/20">
             {rest.map((l, i) => {
               const color = ACCENTS[i % ACCENTS.length];
               return (
@@ -153,23 +161,22 @@ export default function LanguageCard({ wrap }: CardProps) {
                   <div className="flex items-baseline justify-between gap-[2cqw]">
                     <div className="flex min-w-0 items-center gap-[2.2cqw]">
                       <span
-                        className="h-[2.2cqw] w-[2.2cqw] flex-none rounded-[.6cqw]"
+                        className="h-[2.2cqw] w-[2.2cqw] flex-none rounded-[.6cqw] border-[.25cqw] border-[#111]"
                         style={{ background: color }}
                       />
-                      <span className="font-mono text-[2.6cqw] font-bold text-white/65">0{i + 2}</span>
-                      <span className={`${WIDE} truncate text-[4.2cqw] font-extrabold text-white`}>
+                      <span className="font-mono text-[2.6cqw] font-bold text-[#111]/65">0{i + 2}</span>
+                      <span className={`${WIDE} truncate text-[4.2cqw] font-extrabold text-[#111]`}>
                         {l.name}
                       </span>
                     </div>
                     <div className="flex flex-none items-baseline gap-[2cqw] font-mono">
-                      <span className="text-[2.5cqw] text-white/65">{fmt(l.commits)}</span>
-                      <span className="text-[3.4cqw] font-bold text-white">{l.share}%</span>
+                      <span className="text-[2.5cqw] font-bold text-[#111]/65">{fmt(l.commits)}</span>
+                      <span className="text-[3.4cqw] font-extrabold text-[#111]">{l.share}%</span>
                     </div>
                   </div>
-                  <div className="mt-[1.6cqw] h-[1.1cqw] w-full overflow-hidden rounded-full bg-white/15">
+                  <div className="mt-[1.6cqw] h-[1.2cqw] w-full overflow-hidden rounded-full border border-[#111]/25 bg-[#111]/15">
                     <motion.div
-                      className="h-full rounded-full"
-                      style={{ background: color }}
+                      className="h-full rounded-full bg-[#111]"
                       initial={{ width: 0 }}
                       animate={{ width: `${Math.max(4, (l.share / mx) * 100)}%` }}
                       transition={{ delay: 0.45 + i * 0.08, duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}

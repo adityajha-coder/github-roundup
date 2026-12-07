@@ -18,7 +18,7 @@ export default function ReposCard({ wrap }: CardProps) {
   const mx = Math.max(1, top?.commits ?? 1);
   const countLabel = wrap.repoCount >= 25 ? "25+" : String(wrap.repoCount);
   const [topOwner, topName] = top ? splitRepo(top.name) : ["", "No repositories"];
-  const topSize = Math.min(8.6, 68 / (Math.max(1, topName.length) * 0.58));
+  const topSize = Math.min(11.5, 82 / (Math.max(1, topName.length) * 0.62));
 
   return (
     <Shell
@@ -105,102 +105,115 @@ export default function ReposCard({ wrap }: CardProps) {
         <span className="font-mono text-[2.6cqw] font-bold uppercase tracking-[.14em] text-white/80">
           Where you shipped
         </span>
-        <span className="rounded-full bg-lime px-[2.8cqw] py-[.8cqw] font-mono text-[2.5cqw] font-extrabold text-[#111]">
+        <span className="rounded-full bg-lime px-[2.8cqw] py-[.75cqw] font-mono text-[2.4cqw] font-extrabold text-[#111]">
           {countLabel} {wrap.repoCount === 1 ? "REPO" : "REPOS"}
         </span>
       </Rise>
 
       {top ? (
         <>
-          <Rise i={2} className="glass mt-[3.6cqw] rounded-[3.4cqw] px-[4.2cqw] py-[3.8cqw]">
-            <div className="flex items-center justify-between gap-[2cqw]">
-              <span className="font-mono text-[2.5cqw] font-bold uppercase tracking-[.12em] text-white/65">
-                #01 Top Repo {topOwner ? `· ${topOwner}` : ""}
-              </span>
+          <Rise i={2} className="mt-[5cqw]">
+            <div className="flex flex-wrap items-center gap-[1.8cqw] font-mono text-[2.4cqw] font-bold uppercase tracking-[.1em]">
+              <span className="rounded-full bg-lime px-[2.2cqw] py-[.45cqw] font-black text-[#111]">#01</span>
+              {topOwner && <span className="text-white/75">{topOwner}</span>}
               {top.language && (
-                <span className="rounded-full border border-white/25 bg-white/10 px-[2.4cqw] py-[.5cqw] font-mono text-[2.3cqw] font-bold text-white">
+                <span className="rounded-full border border-white/30 px-[2.2cqw] py-[.35cqw] text-white/90">
                   {top.language}
                 </span>
               )}
             </div>
             <div
-              className={`${WIDE} mt-[2.2cqw] truncate font-black leading-[1.08] tracking-[-.02em] text-lime`}
+              className={`${WIDE} mt-[2.4cqw] break-words font-black leading-[1.04] tracking-[-.025em] text-lime`}
               style={{ fontSize: `${topSize}cqw` }}
             >
               {topName}
             </div>
-            <div className="mt-[2.8cqw] flex items-baseline justify-between font-mono text-[3.2cqw] text-white/90">
+            <div className="mt-[2.8cqw] flex items-baseline justify-between font-mono text-[3.1cqw] text-white/90">
               <span>
-                <b className={`${WIDE} text-[5.4cqw] font-black text-white`}>{fmt(top.commits)}</b> commits
+                <b className={`${WIDE} text-[5.2cqw] font-black text-white`}>{fmt(top.commits)}</b> commits
               </span>
               {wrap.totals.commits > 0 && (
-                <span className="text-[2.6cqw] text-white/70">
+                <span className="text-[2.7cqw] text-white/75">
                   {Math.min(100, Math.round((top.commits / wrap.totals.commits) * 100))}% of year
                 </span>
               )}
             </div>
-            <div className="mt-[2.2cqw] h-[1.4cqw] w-full overflow-hidden rounded-full bg-white/15">
+            <div className="mt-[2.2cqw] h-[1.5cqw] w-full overflow-hidden rounded-full bg-white/15">
               <motion.div
                 className="h-full rounded-full bg-lime"
                 initial={{ width: 0 }}
                 animate={{ width: "100%" }}
-                transition={{ delay: 0.3, duration: 0.85, ease: [0.2, 0.8, 0.2, 1] }}
+                transition={{ delay: 0.35, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               />
             </div>
           </Rise>
 
           {rest.length > 0 && (
-            <Rise i={3} className="glass mt-[3.6cqw] rounded-[3.2cqw] px-[3.8cqw] py-[1cqw]">
-              <div className="divide-y divide-white/15">
-                {rest.map((r, i) => {
-                  const [, name] = splitRepo(r.name);
-                  const color = ACCENTS[i % ACCENTS.length];
-                  return (
-                    <div key={r.name} className="py-[2.5cqw]">
-                      <div className="flex items-baseline justify-between gap-[2cqw]">
-                        <div className="flex min-w-0 items-center gap-[2cqw]">
-                          <span
-                            className="h-[2cqw] w-[2cqw] flex-none rounded-[.5cqw]"
-                            style={{ background: color }}
-                          />
-                          <span className="font-mono text-[2.5cqw] font-bold text-white/60">0{i + 2}</span>
-                          <span className={`${WIDE} truncate text-[4cqw] font-extrabold text-white`}>
-                            {name}
-                          </span>
-                        </div>
-                        <div className="flex flex-none items-baseline gap-[1.8cqw] font-mono">
-                          {r.language && <span className="text-[2.3cqw] text-white/60">{r.language}</span>}
-                          <span className="text-[3.2cqw] font-bold text-white">{fmt(r.commits)}</span>
-                        </div>
+            <Rise i={3} className="mt-[5cqw] divide-y divide-white/20 border-t border-white/25">
+              {rest.map((r, i) => {
+                const [, name] = splitRepo(r.name);
+                const color = ACCENTS[i % ACCENTS.length];
+                return (
+                  <div key={r.name} className="py-[3cqw]">
+                    <div className="flex items-baseline justify-between gap-[2.5cqw]">
+                      <div className="flex min-w-0 items-baseline gap-[2.2cqw]">
+                        <span className="font-mono text-[2.8cqw] font-extrabold" style={{ color }}>
+                          0{i + 2}
+                        </span>
+                        <span className={`${WIDE} break-words text-[4.3cqw] font-extrabold leading-[1.1] text-white`}>
+                          {name}
+                        </span>
                       </div>
-                      <div className="mt-[1.5cqw] h-[1cqw] w-full overflow-hidden rounded-full bg-white/15">
-                        <motion.div
-                          className="h-full rounded-full"
-                          style={{ background: color }}
-                          initial={{ width: 0 }}
-                          animate={{ width: `${Math.max(6, (r.commits / mx) * 100)}%` }}
-                          transition={{ delay: 0.45 + i * 0.08, duration: 0.75, ease: [0.2, 0.8, 0.2, 1] }}
-                        />
+                      <div className="flex flex-none items-baseline gap-[2cqw] font-mono">
+                        {r.language && <span className="text-[2.3cqw] text-white/65">{r.language}</span>}
+                        <span className="text-[3.5cqw] font-extrabold text-white">{fmt(r.commits)}</span>
                       </div>
                     </div>
-                  );
-                })}
-              </div>
+                    <div className="mt-[1.8cqw] h-[1cqw] w-full overflow-hidden rounded-full bg-white/15">
+                      <motion.div
+                        className="h-full rounded-full"
+                        style={{ background: color }}
+                        initial={{ width: 0 }}
+                        animate={{ width: `${Math.max(6, (r.commits / mx) * 100)}%` }}
+                        transition={{ delay: 0.45 + i * 0.08, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
             </Rise>
           )}
         </>
       ) : (
-        <Rise i={2} className="glass mt-[6cqw] rounded-[3.2cqw] px-[4cqw] py-[5cqw] font-mono text-[3.4cqw] text-white/85">
+        <Rise i={2} className="mt-[8cqw] font-mono text-[3.4cqw] text-white/85">
           No public repository commits found this year.
         </Rise>
       )}
 
-      <Rise i={5} className="mt-auto pt-[3cqw] font-mono text-[3cqw] text-white/85">
-        {top
-          ? rest.length === 0
-            ? `100% locked in on ${topName} this year.`
-            : `${topName} led your year with ${fmt(top.commits)} commits.`
-          : "Try another year or check back after your next push."}
+      <Rise i={5} className="my-auto flex justify-center pt-[3cqw] text-center font-mono text-[3.1cqw] leading-relaxed">
+        <div className="inline-block border-[.45cqw] border-[#111] bg-lime px-[3.6cqw] py-[2cqw] font-bold text-[#111] shadow-[.8cqw_.8cqw_0_#111]">
+          {top ? (
+            rest.length === 0 ? (
+              <>
+                100% locked in on {topName}
+                <br />
+                this year.
+              </>
+            ) : (
+              <>
+                {topName} led your year
+                <br />
+                with {fmt(top.commits)} {top.commits === 1 ? "commit" : "commits"}.
+              </>
+            )
+          ) : (
+            <>
+              Try another year or check back
+              <br />
+              after your next push.
+            </>
+          )}
+        </div>
       </Rise>
     </Shell>
   );

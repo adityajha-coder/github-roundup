@@ -63,9 +63,20 @@ export default function TotalCard({ wrap }: CardProps) {
       <Rise i={4} className={`${WIDE} mt-[3cqw] text-[5.4cqw] font-extrabold leading-tight`}>
         {wrap.percentile >= 50 ? `More than ${wrap.percentile}% of developers.` : "Every contribution counts."}
       </Rise>
-      <Rise i={5} className="mt-[3cqw] font-mono text-[3.2cqw] leading-relaxed text-white/85">
-        {fmt(t.commits)} commits · {fmt(t.prs)} PRs<br />{fmt(t.reviews)} reviews · {fmt(t.issues)} issues
-        <div className="mt-[2cqw] text-[2.6cqw] text-white/50">Percentile is a rough benchmark.</div>
+      <Rise i={5} className="mt-[4cqw] font-mono text-[3.2cqw]">
+        <div className="flex flex-col items-start gap-[1.4cqw]">
+          {[
+            `${fmt(t.commits)} ${t.commits === 1 ? "commit" : "commits"}`,
+            `${fmt(t.prs)} ${t.prs === 1 ? "PR" : "PRs"}`,
+            `${fmt(t.reviews)} ${t.reviews === 1 ? "review" : "reviews"}`,
+            `${fmt(t.issues)} ${t.issues === 1 ? "issue" : "issues"}`,
+          ].map((item) => (
+            <span key={item} className="inline-block rounded-[1.4cqw] bg-lime px-[1.6cqw] py-[.45cqw] font-bold text-[#111]">
+              {item}
+            </span>
+          ))}
+        </div>
+        <div className="mt-[2.6cqw] text-[2.6cqw] text-white/55">Percentile is a rough benchmark.</div>
       </Rise>
     </Shell>
   );
