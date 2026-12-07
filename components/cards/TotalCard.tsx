@@ -1,6 +1,6 @@
 "use client";
 
-import { type CardProps, Count, fmt, Pill, Rise, Shell, Sticker, WIDE } from "./shared";
+import { type CardProps, CardTitle, Count, fmt, Rise, Shell, Sticker, WIDE } from "./shared";
 
 export default function TotalCard({ wrap }: CardProps) {
   const t = wrap.totals;
@@ -8,7 +8,7 @@ export default function TotalCard({ wrap }: CardProps) {
   const size = Math.min(25, 80 / (label.length * 0.68));
   return (
     <Shell bg="#323efe">
-      <Pill>01 / Contributions</Pill>
+      <CardTitle>Contributions</CardTitle>
       <Sticker className="right-[6cqw] top-[16cqw]">TOP {Math.max(1, 100 - wrap.percentile)}%</Sticker>
       <Rise i={1} className={`${WIDE} mt-[14cqw] text-[5.4cqw] font-extrabold text-white`}>You made</Rise>
       <Rise i={2} className={`${WIDE} mt-[3cqw] whitespace-nowrap font-black leading-none tracking-[-.04em] text-lime`}>

@@ -53,6 +53,20 @@ export function Pill({ children, color }: { children: ReactNode; color?: string 
   );
 }
 
+export function CardTitle({ children, color = "#ffffff" }: { children: ReactNode; color?: string }) {
+  return (
+    <div
+      className={`${WIDE} self-center whitespace-nowrap text-center text-[5.2cqw] font-black leading-[1.05] tracking-[-.01em]`}
+      style={{
+        WebkitTextFillColor: "transparent",
+        WebkitTextStroke: `.3cqw ${color}`,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function H({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <div className={`${WIDE} text-balance text-[8cqw] font-extrabold leading-[1.12] tracking-[-.02em] text-white ${className}`}>{children}</div>;
 }

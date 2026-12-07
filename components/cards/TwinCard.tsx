@@ -1,6 +1,6 @@
 "use client";
 
-import { type CardProps, fmt, H, hour, Mascot, Pill, Rise, Shell, WIDE } from "./shared";
+import { type CardProps, CardTitle, fmt, H, hour, Mascot, Rise, Shell, WIDE } from "./shared";
 
 export default function TwinCard({ wrap }: CardProps) {
   const t = wrap.twins[0];
@@ -14,7 +14,7 @@ export default function TwinCard({ wrap }: CardProps) {
   const chip = ["#c6ff3a", "#ff4fa3", "#5ff0d0"];
   return (
     <Shell bg="#0088cc">
-      <Pill>07 / Your twin</Pill>
+      <CardTitle>Your twin</CardTitle>
       <Rise i={1}><H className="mt-[5cqw]">We found your coding twin.</H></Rise>
       <Rise i={2}>
         <div className="mt-[5cqw] flex items-center justify-between">

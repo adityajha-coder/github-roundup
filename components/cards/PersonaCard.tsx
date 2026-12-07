@@ -2,7 +2,7 @@
 
 import type { Mascot as MascotKey } from "@/lib/types";
 import { TYPE_NAME } from "@/lib/mascots";
-import { type CardProps, Mascot, Pill, Rise, Shell, WIDE } from "./shared";
+import { type CardProps, CardTitle, Mascot, Rise, Shell, WIDE } from "./shared";
 
 export default function PersonaCard({ wrap }: CardProps) {
   const p = wrap.persona;
@@ -11,7 +11,7 @@ export default function PersonaCard({ wrap }: CardProps) {
   const alts = [1, 2, 3].map((o) => keys[(at + o) % keys.length]);
   return (
     <Shell bg="#fe51ad">
-      <Pill color="#111111">06 / Developer type</Pill>
+      <CardTitle color="#111111">Developer type</CardTitle>
       <Rise i={1} className={`${WIDE} mt-[6cqw] text-[5.4cqw] font-extrabold text-[#111]`}>You are</Rise>
       <Rise i={2} className="glass relative mt-[3cqw] overflow-hidden rounded-[3.2cqw] pr-[8cqw]">
         <div className="stripe">GITHUB-ROUNDUP {wrap.year}</div>

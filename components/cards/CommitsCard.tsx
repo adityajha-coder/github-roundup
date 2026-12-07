@@ -1,6 +1,6 @@
 "use client";
 
-import { type CardProps, dateLabel, fmt, Pill, Rise, Shell, WIDE } from "./shared";
+import { type CardProps, CardTitle, dateLabel, fmt, Rise, Shell, WIDE } from "./shared";
 
 export default function CommitsCard({ wrap }: CardProps) {
   const m = wrap.messages;
@@ -9,7 +9,7 @@ export default function CommitsCard({ wrap }: CardProps) {
   const strip = (m.words.length ? m.words : ["fix", "wip", "update"]).join("  /  ") + "  /  ";
   return (
     <Shell bg="#e63946">
-      <Pill>05 / Commit messages</Pill>
+      <CardTitle>Commit messages</CardTitle>
       <Rise i={1} className={`${WIDE} mt-[10cqw] whitespace-nowrap font-black leading-none tracking-[-.04em] text-lime`}>
         <span style={{ fontSize: `${size}cqw` }}>{word}</span>
       </Rise>

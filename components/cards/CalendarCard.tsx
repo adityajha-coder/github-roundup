@@ -1,7 +1,7 @@
 "use client";
 
 import type { Wrap } from "@/lib/types";
-import { type CardProps, dateLabel, fmt, H, MON, MONTH, Pill, Rise, Shell } from "./shared";
+import { type CardProps, CardTitle, dateLabel, fmt, H, MON, MONTH, Rise, Shell } from "./shared";
 
 export default function CalendarCard({ wrap }: CardProps) {
   const byMonth: Wrap["calendar"][] = Array.from({ length: 12 }, () => []);
@@ -11,7 +11,7 @@ export default function CalendarCard({ wrap }: CardProps) {
   const op = [0.14, 0.38, 0.62, 0.82, 1];
   return (
     <Shell bg="#f5f2eb">
-      <Pill color="#111111">02 / Your year in squares</Pill>
+      <CardTitle color="#111111">Your year in squares</CardTitle>
       <Rise i={1}><H className="mt-[5cqw] !text-[#111111]">{MONTH[hot]} was your month.</H></Rise>
       <div className="mt-[6cqw] grid grid-cols-4 gap-x-[3cqw] gap-y-[3.5cqw]">
         {byMonth.map((days, m) => (
