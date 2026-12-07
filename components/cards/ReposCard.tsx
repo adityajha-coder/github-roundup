@@ -1,9 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { type CardProps, fmt, Rise, Shell, WIDE } from "./shared";
-
-const ACCENTS = ["#5ff0d0", "#ff4fa3", "#ffc24a", "#ff8a6b"];
+import { type CardProps, Count, fmt, Rise, Shell, WIDE } from "./shared";
 
 function splitRepo(nameWithOwner: string): [string, string] {
   const idx = nameWithOwner.indexOf("/");
@@ -15,10 +13,13 @@ export default function ReposCard({ wrap }: CardProps) {
   const repos = wrap.repos;
   const top = repos[0] ?? null;
   const rest = repos.slice(1, 5);
-  const mx = Math.max(1, top?.commits ?? 1);
   const countLabel = wrap.repoCount >= 25 ? "25+" : String(wrap.repoCount);
   const [topOwner, topName] = top ? splitRepo(top.name) : ["", "No repositories"];
-  const topSize = Math.min(11.5, 82 / (Math.max(1, topName.length) * 0.62));
+  const topCommitsSize = top ? Math.min(32, 86 / (Math.max(1, fmt(top.commits).length) * 0.62)) : 24;
+  const topSize = Math.min(10, 78 / (Math.max(1, topName.length) * 0.62));
+  const yearPct = wrap.totals.commits > 0 && top
+    ? Math.min(100, Math.round((top.commits / wrap.totals.commits) * 100))
+    : 0;
 
   return (
     <Shell
@@ -101,82 +102,104 @@ export default function ReposCard({ wrap }: CardProps) {
         )
       }
     >
-      <Rise i={1} className="mt-[2cqw] flex items-center justify-between gap-[2cqw]">
-        <span className="font-mono text-[2.6cqw] font-bold uppercase tracking-[.14em] text-white/80">
-          Where you shipped
-        </span>
-        <span className="rounded-full bg-lime px-[2.8cqw] py-[.75cqw] font-mono text-[2.4cqw] font-extrabold text-[#111]">
-          {countLabel} {wrap.repoCount === 1 ? "REPO" : "REPOS"}
-        </span>
+      <Rise i={1} className="mt-[4cqw] flex items-center justify-between gap-[2cqw]">
+        <div className={`${WIDE} text-[4.3cqw] font-black uppercase leading-[.95] tracking-[-.02em] text-white`}>
+          <div>Where you</div>
+          <div>shipped</div>
+        </div>
+        <div className="flex items-center gap-[2.2cqw]">
+          <span aria-hidden className="h-[5.8cqw] w-[.45cqw] rotate-[24deg] bg-lime" />
+          <span className="font-mono text-[3.1cqw] font-extrabold uppercase tracking-[.04em] text-white">
+            {countLabel} {wrap.repoCount === 1 ? "REPO" : "REPOS"}
+          </span>
+        </div>
       </Rise>
 
       {top ? (
         <>
-          <Rise i={2} className="mt-[5cqw]">
-            <div className="flex flex-wrap items-center gap-[1.8cqw] font-mono text-[2.4cqw] font-bold uppercase tracking-[.1em]">
-              <span className="rounded-full bg-lime px-[2.2cqw] py-[.45cqw] font-black text-[#111]">#01</span>
-              {topOwner && <span className="text-white/75">{topOwner}</span>}
+          <Rise i={2} className="mt-[2.2cqw]">
+            <div
+              className={`${WIDE} pr-[2cqw] italic font-black leading-[.86] tracking-[-.04em] text-lime`}
+              style={{ fontSize: `${topCommitsSize}cqw` }}
+            >
+              <Count to={top.commits} />
+            </div>
+
+            <div className="mt-[2.2cqw] flex flex-wrap items-center gap-x-[2.2cqw] gap-y-[1cqw]">
+              <span className="inline-block -skew-x-12 bg-lime px-[2.4cqw] py-[.55cqw]">
+                <span className="inline-block skew-x-12 font-mono text-[2.3cqw] font-black uppercase tracking-[.06em] text-[#111]">
+                  #01 HOME BASE
+                </span>
+              </span>
+              {topOwner && (
+                <span className="font-mono text-[2.5cqw] font-bold uppercase tracking-[.05em] text-white/90">
+                  {topOwner}
+                </span>
+              )}
+              {topOwner && top.language && (
+                <span aria-hidden className="h-[2.5cqw] w-[.28cqw] bg-white/40" />
+              )}
               {top.language && (
-                <span className="rounded-full border border-white/30 px-[2.2cqw] py-[.35cqw] text-white/90">
+                <span className="font-mono text-[2.5cqw] font-bold uppercase tracking-[.05em] text-white/90">
                   {top.language}
                 </span>
               )}
             </div>
+
             <div
-              className={`${WIDE} mt-[2.4cqw] break-words font-black leading-[1.04] tracking-[-.025em] text-lime`}
+              className={`${WIDE} mt-[1.6cqw] break-words font-black leading-[1.02] tracking-[-.03em] text-white`}
               style={{ fontSize: `${topSize}cqw` }}
             >
               {topName}
             </div>
-            <div className="mt-[2.8cqw] flex items-baseline justify-between font-mono text-[3.1cqw] text-white/90">
+
+            <div className="mt-[2cqw] flex flex-wrap items-center gap-x-[2.6cqw] font-mono text-[3cqw] font-medium text-white/85">
               <span>
-                <b className={`${WIDE} text-[5.2cqw] font-black text-white`}>{fmt(top.commits)}</b> {top.commits === 1 ? "commit" : "commits"}
+                <b className={`${WIDE} text-[4.1cqw] font-black text-white`}>{fmt(top.commits)}</b>{" "}
+                {top.commits === 1 ? "commit" : "commits"}
               </span>
               {wrap.totals.commits > 0 && (
-                <span className="text-[2.7cqw] text-white/75">
-                  {Math.min(100, Math.round((top.commits / wrap.totals.commits) * 100))}% of year
-                </span>
+                <>
+                  <span aria-hidden className="h-[3cqw] w-[.28cqw] bg-white/35" />
+                  <span>
+                    <b className={`${WIDE} text-[4.1cqw] font-black text-white`}>{yearPct}%</b>{" "}
+                    of year
+                  </span>
+                </>
               )}
             </div>
-            <div className="mt-[2.2cqw] h-[1.5cqw] w-full overflow-hidden rounded-full bg-white/15">
-              <motion.div
-                className="h-full rounded-full bg-lime"
-                initial={{ width: 0 }}
-                animate={{ width: "100%" }}
-                transition={{ delay: 0.35, duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-              />
-            </div>
+
+            <div aria-hidden className="mt-[2.4cqw] h-[.55cqw] w-full bg-lime" />
           </Rise>
 
           {rest.length > 0 && (
-            <Rise i={3} className="mt-[5cqw] divide-y divide-white/20 border-t border-white/25">
+            <Rise i={3} className="mt-[1.4cqw] divide-y-[.25cqw] divide-white/20">
               {rest.map((r, i) => {
                 const [, name] = splitRepo(r.name);
-                const color = ACCENTS[i % ACCENTS.length];
                 return (
-                  <div key={r.name} className="py-[3cqw]">
-                    <div className="flex items-baseline justify-between gap-[2.5cqw]">
-                      <div className="flex min-w-0 items-baseline gap-[2.2cqw]">
-                        <span className="font-mono text-[2.8cqw] font-extrabold" style={{ color }}>
-                          0{i + 2}
-                        </span>
-                        <span className={`${WIDE} break-words text-[4.3cqw] font-extrabold leading-[1.1] text-white`}>
-                          {name}
-                        </span>
-                      </div>
-                      <div className="flex flex-none items-baseline gap-[2cqw] font-mono">
-                        {r.language && <span className="text-[2.3cqw] text-white/65">{r.language}</span>}
-                        <span className="text-[3.5cqw] font-extrabold text-white">{fmt(r.commits)}</span>
-                      </div>
+                  <div
+                    key={r.name}
+                    className="flex items-baseline justify-between gap-[2cqw] py-[2.4cqw]"
+                  >
+                    <div className="flex min-w-0 items-baseline gap-[2.4cqw]">
+                      <span className="shrink-0 font-mono text-[3cqw] font-black text-lime">
+                        #0{i + 2}
+                      </span>
+                      <span className={`${WIDE} truncate text-[3.8cqw] font-extrabold tracking-[-.01em] text-white`}>
+                        {name}
+                      </span>
                     </div>
-                    <div className="mt-[1.8cqw] h-[1cqw] w-full overflow-hidden rounded-full bg-white/15">
-                      <motion.div
-                        className="h-full rounded-full"
-                        style={{ background: color }}
-                        initial={{ width: 0 }}
-                        animate={{ width: `${Math.max(6, (r.commits / mx) * 100)}%` }}
-                        transition={{ delay: 0.45 + i * 0.08, duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-                      />
+                    <div className="flex shrink-0 items-center gap-[1.8cqw] font-mono text-[2.6cqw]">
+                      {r.language && (
+                        <>
+                          <span className="text-white/75">{r.language}</span>
+                          <span aria-hidden className="h-[2.4cqw] w-[.25cqw] bg-white/30" />
+                        </>
+                      )}
+                      <span className="text-white/85">
+                        <b className="font-black text-white">{fmt(r.commits)}</b>{" "}
+                        {r.commits === 1 ? "commit" : "commits"}
+                      </span>
                     </div>
                   </div>
                 );
@@ -185,35 +208,31 @@ export default function ReposCard({ wrap }: CardProps) {
           )}
         </>
       ) : (
-        <Rise i={2} className="mt-[8cqw] font-mono text-[3.4cqw] text-white/85">
+        <Rise i={2} className="mt-[8cqw] border-l-[1.2cqw] border-lime pl-[4cqw] font-mono text-[3.6cqw] font-bold text-white">
           No public repository commits found this year.
         </Rise>
       )}
 
-      <Rise i={5} className="my-auto flex justify-center pt-[3cqw] text-center font-mono text-[3.1cqw] leading-relaxed">
-        <div className="inline-block border-[.45cqw] border-[#111] bg-lime px-[3.6cqw] py-[2cqw] font-bold text-[#111] shadow-[.8cqw_.8cqw_0_#111]">
-          {top ? (
-            rest.length === 0 ? (
-              <>
-                100% locked in on {topName}
-                <br />
-                this year.
-              </>
-            ) : (
-              <>
-                {topName} led your year
-                <br />
-                with {fmt(top.commits)} {top.commits === 1 ? "commit" : "commits"}.
-              </>
-            )
-          ) : (
-            <>
-              Try another year or check back
-              <br />
-              after your next push.
-            </>
-          )}
-        </div>
+      <Rise i={5} className="mt-auto pt-[3cqw] flex items-center gap-[3.5cqw]">
+        <span aria-hidden className="h-[10.5cqw] w-[2.8cqw] shrink-0 -skew-x-[18deg] bg-lime" />
+        <p className="text-[3.5cqw] font-medium leading-[1.3] text-white/95">
+          {top
+            ? rest.length === 0
+              ? (
+                <>
+                  100% locked in on <b className="font-black text-lime">{topName}</b> this year.
+                </>
+              )
+              : (
+                <>
+                  {topName} led your {countLabel} active repos with{" "}
+                  <b className="font-black text-lime">
+                    {fmt(top.commits)} {top.commits === 1 ? "commit" : "commits"}.
+                  </b>
+                </>
+              )
+            : "Try another year or check back after your next push."}
+        </p>
       </Rise>
     </Shell>
   );

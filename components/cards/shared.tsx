@@ -19,11 +19,13 @@ const INTRO_BEAT_MS = 1900;
 export function Shell({
   bg = "#0b0708",
   holo = false,
+  persistentIntro = false,
   renderIntro,
   children,
 }: {
   bg?: string;
   holo?: boolean;
+  persistentIntro?: boolean;
   renderIntro?: (stage: 0 | 1) => ReactNode;
   children: ReactNode;
 }) {
@@ -70,7 +72,7 @@ export function Shell({
         <AnimatePresence mode="wait">
           {stage < 2 && renderIntro ? (
             <motion.div
-              key={`beat-${stage}`}
+              key={persistentIntro ? "intro" : `beat-${stage}`}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}

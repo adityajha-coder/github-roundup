@@ -7,6 +7,7 @@ import LanguageCard from "./LanguageCard";
 import CommitsCard from "./CommitsCard";
 import PersonaCard from "./PersonaCard";
 import ReposCard from "./ReposCard";
+import QuartersCard from "./QuartersCard";
 import SummaryCard from "./SummaryCard";
 
 export type { CardProps };
@@ -19,6 +20,7 @@ export const CARDS: ((p: CardProps) => JSX.Element)[] = [
   LanguageCard,
   CommitsCard,
   ReposCard,
+  QuartersCard,
   PersonaCard,
   SummaryCard,
 ];
