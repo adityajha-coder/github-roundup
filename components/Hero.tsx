@@ -58,12 +58,18 @@ export default function Hero() {
   }
 
   return (
-    <>
-      <header className="relative grid min-h-[100svh] touch-pan-y grid-rows-[auto_1fr] overflow-hidden">
-        <SquaresField />
+    <main className="relative touch-pan-y overflow-hidden">
+      <SquaresField mask="radial-gradient(ellipse 52% 44vh at 50% 50vh, transparent 34%, #000 86%)" />
+      <header className="relative grid min-h-[100svh] grid-rows-[auto_1fr]">
 
         <nav className="relative z-10 flex items-center justify-between px-5 py-[18px] sm:px-7 sm:py-5">
-          <a href="#" className="flex items-center gap-2.5 text-xl"><Logo /><Brand /></a>
+          <a
+            href="#"
+            className="inline-flex items-center gap-2.5 rounded-full border-2 border-ink bg-paper/95 px-3.5 py-1.5 text-lg shadow-[3px_3px_0_var(--ink)] backdrop-blur-sm transition hover:-translate-y-0.5 sm:text-xl"
+          >
+            <Logo />
+            <Brand />
+          </a>
         </nav>
 
         <div className="relative z-10 flex flex-col items-center justify-center px-5 py-6 text-center">
@@ -114,7 +120,9 @@ export default function Hero() {
           </p>
         </div>
       </header>
-      <VersusSection />
-    </>
+      <div className="relative z-10">
+        <VersusSection />
+      </div>
+    </main>
   );
 }

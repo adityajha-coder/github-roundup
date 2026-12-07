@@ -8,8 +8,10 @@ const FX = ["#c6ff3a", "#ff8a6b", "#ff4fa3", "#5ff0d0", "#ffc24a"];
 
 type Fx = { col: string; from: number; until: number };
 
+const DEFAULT_MASK = "radial-gradient(ellipse 52% 46% at 50% 52%, transparent 35%, #000 88%)";
+
 /** Contribution-graph style backdrop. Move or tap to light up squares. */
-export default function SquaresField() {
+export default function SquaresField({ mask = DEFAULT_MASK }: { mask?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -121,7 +123,6 @@ export default function SquaresField() {
     };
   }, []);
 
-  const mask = "radial-gradient(ellipse 52% 46% at 50% 52%, transparent 35%, #000 88%)";
   return (
     <canvas
       ref={ref}
