@@ -25,7 +25,7 @@ export default function WhenCard({ wrap }: CardProps) {
             <motion.span
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="rounded-full border-[.35cqw] border-[#5ff0d0]/70 px-[3cqw] py-[1cqw] font-mono text-[2.6cqw] font-bold tracking-[.12em] text-[#5ff0d0]"
             >
               00:00 — 23:59 UTC
@@ -33,7 +33,7 @@ export default function WhenCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, x: 28 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.08, duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+              transition={{ delay: 0.12, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} mt-[4cqw] text-[8.4cqw] font-extrabold leading-[1.08] tracking-[-.025em] text-white`}
             >
               Everyone has
@@ -49,7 +49,7 @@ export default function WhenCard({ wrap }: CardProps) {
                   key={i}
                   initial={{ scaleY: 0.15, opacity: 0 }}
                   animate={{ scaleY: 1, opacity: 1 }}
-                  transition={{ delay: i * 0.04, duration: 0.35 }}
+                  transition={{ delay: i * 0.055, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                   className="w-[3.2cqw] origin-bottom rounded-t-[.8cqw]"
                   style={{ height: `${h}%`, background: i === 4 ? "#c6ff3a" : "#5ff0d0" }}
                 />
@@ -58,7 +58,7 @@ export default function WhenCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, x: -24 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4 }}
+              transition={{ delay: 0.12, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} text-[8.4cqw] font-black leading-[1.08] tracking-[-.025em] text-[#5ff0d0]`}
             >
               Here&apos;s when your

@@ -6,7 +6,7 @@ import { AnimatePresence, MotionConfig, animate, motion, useMotionValue } from "
 import type { Wrap } from "@/lib/types";
 import { CARDS } from "./cards";
 
-const DUR = 11; // seconds per card (includes 2-beat intro)
+const DUR = 13; // seconds per card (includes 2-beat intro)
 
 export default function Story({ wrap }: { wrap: Wrap }) {
   const n = CARDS.length;
@@ -94,7 +94,7 @@ export default function Story({ wrap }: { wrap: Wrap }) {
               initial={{ opacity: 0, x: `${dir * 6}%` }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: `${-dir * 6}%` }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0"
             >
               <Card wrap={wrap} onReplay={() => { setDir(-1); setIdx(0); }} />

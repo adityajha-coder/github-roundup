@@ -18,7 +18,7 @@ export default function TotalCard({ wrap }: CardProps) {
             <motion.span
               initial={{ opacity: 0, x: -16 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="rounded-full border-[.35cqw] border-white/70 px-[3cqw] py-[1cqw] font-mono text-[2.6cqw] font-bold uppercase tracking-[.14em] text-white/90"
             >
               Counting up
@@ -26,7 +26,7 @@ export default function TotalCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08, duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+              transition={{ delay: 0.12, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} mt-[4cqw] text-[8.2cqw] font-extrabold leading-[1.08] tracking-[-.025em] text-white`}
             >
               {low ? "Every big year starts with one commit." : "You did many contributions this year."}
@@ -37,7 +37,7 @@ export default function TotalCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, scale: 1.16, rotate: -6 }}
               animate={{ opacity: 1, scale: 1, rotate: -3 }}
-              transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} border-[.5cqw] border-[#111] bg-lime px-[4.5cqw] py-[3cqw] text-[9.4cqw] font-black leading-[1.04] tracking-[-.03em] text-[#111] shadow-[1.2cqw_1.2cqw_0_#111]`}
             >
               {low ? "Let's count what you built." : "This year was fire."}
@@ -45,7 +45,7 @@ export default function TotalCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.14, duration: 0.35 }}
+              transition={{ delay: 0.2, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="mt-[4cqw] font-mono text-[3.4cqw] font-bold tracking-[.2em] text-white/80"
             >
               + + + + +

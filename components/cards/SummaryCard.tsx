@@ -86,7 +86,7 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.38 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
               <div className="font-mono text-[3cqw] font-bold uppercase tracking-[.18em]" style={{ color: theme.sub }}>
                 @{wrap.login} · {wrap.year}
@@ -101,7 +101,7 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
             <motion.div
               initial={{ opacity: 0, scale: 1.12 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} ${theme.holoTitle ? "holotxt" : ""} text-[9.2cqw] font-black leading-[1.06] tracking-[-.025em]`}
               style={!theme.holoTitle ? { color: theme.titleColor } : undefined}
             >

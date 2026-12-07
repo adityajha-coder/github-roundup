@@ -15,7 +15,7 @@ export const hour = (h: number) => `${h % 12 || 12} ${h < 12 ? "AM" : "PM"}`;
 export const dateLabel = (s: string) => `${MON[+s.slice(5, 7) - 1]} ${+s.slice(8, 10)}`;
 export const WIDE = "font-wide [font-stretch:125%]";
 
-const INTRO_BEAT_MS = 1350;
+const INTRO_BEAT_MS = 1900;
 
 export function Shell({
   bg = "#0b0708",
@@ -72,10 +72,10 @@ export function Shell({
           {stage < 2 && renderIntro ? (
             <motion.div
               key={`beat-${stage}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.28 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="flex h-full flex-col"
             >
               {renderIntro(stage === 0 ? 0 : 1)}
@@ -83,9 +83,9 @@ export function Shell({
           ) : (
             <motion.div
               key="card-body"
-              initial={hasIntro ? { opacity: 0, y: 16 } : false}
+              initial={hasIntro ? { opacity: 0, y: 20 } : false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className="flex h-full flex-col"
             >
               {children}
@@ -118,7 +118,7 @@ export function Rise({ i = 0, className = "", children }: { i?: number; classNam
       className={className}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: i * 0.09, duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
+      transition={{ delay: i * 0.11, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </motion.div>

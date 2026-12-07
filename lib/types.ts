@@ -30,14 +30,4 @@ export type Wrap = {
     standout: { text: string; date: string; repo: string } | null;
   };
   persona: { type: string; mascot: Mascot; reasons: string[] };
-  twins: {
-    handle: string;
-    mascot: Mascot;
-    match: number;
-    peakHour: number;
-    topLang: string;
-    commits: number;
-    streak: number;
-    shared: string[];
-  }[];
 };

@@ -15,8 +15,8 @@ const SAMPLES: Sample[] = [
   { bg: "#ff8a6b", label: "01 / Contributions", big: "1,847", note: "More than 78% of developers.", bars: [30, 45, 38, 62, 55, 80, 100] },
   { bg: "#c6ff3a", label: "03 / When you code", big: "11PM", note: "Your peak hour. Night coder, confirmed.", bars: [40, 12, 8, 25, 35, 70, 100] },
   { bg: "#111", fg: "#c6ff3a", label: "04 / Language of the year", big: "TypeScript", small: true, note: "46% of your year.", hbars: [100, 48, 30, 20] },
-  { bg: "#5ff0d0", label: "06 / You are", big: "The Midnight Refactorer", small: true, note: "61% of commits after 10 PM." },
-  { bg: "#ff4fa3", label: "07 / Your twin", big: "94%", note: "Match with @night_kai. Shared: TypeScript, Rust, Go." },
+  { bg: "#ff4fa3", label: "06 / Top repos", big: "14 repos", note: "412 commits in your top repository.", hbars: [100, 62, 34, 18] },
+  { bg: "#5ff0d0", label: "07 / You are", big: "The Midnight Refactorer", small: true, note: "61% of commits after 10 PM." },
 ];
 
 const STEPS = [
@@ -43,8 +43,13 @@ export default function Hero() {
         input.current?.focus();
       }
     };
+    const resetBusy = () => setBusy(false);
     window.addEventListener("keydown", k);
-    return () => window.removeEventListener("keydown", k);
+    window.addEventListener("pageshow", resetBusy);
+    return () => {
+      window.removeEventListener("keydown", k);
+      window.removeEventListener("pageshow", resetBusy);
+    };
   }, []);
 
   function submit(e: FormEvent) {

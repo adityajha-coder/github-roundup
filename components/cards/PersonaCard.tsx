@@ -19,7 +19,7 @@ export default function PersonaCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, scale: 0.85 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="border-[.45cqw] border-[#111] bg-white px-[3.2cqw] py-[1.2cqw] font-mono text-[2.7cqw] font-extrabold uppercase tracking-[.14em] text-[#111] shadow-[.7cqw_.7cqw_0_#111]"
             >
               Habit Scan
@@ -27,7 +27,7 @@ export default function PersonaCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08, duration: 0.4 }}
+              transition={{ delay: 0.12, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} mt-[5cqw] text-[8.4cqw] font-black leading-[1.08] tracking-[-.025em] text-[#111]`}
             >
               All those habits
@@ -40,7 +40,7 @@ export default function PersonaCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, rotate: -12, scale: 0.8 }}
               animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.62, ease: [0.16, 1, 0.3, 1] }}
               className="glass mb-[5cqw] grid h-[26cqw] w-[26cqw] place-items-center rounded-full border-[.5cqw] border-white/60"
             >
               <span className={`${WIDE} text-[13cqw] font-black text-white`}>?</span>
@@ -48,7 +48,7 @@ export default function PersonaCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08, duration: 0.38 }}
+              transition={{ delay: 0.14, duration: 0.62, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} text-[8.2cqw] font-black leading-[1.08] tracking-[-.025em] text-white`}
             >
               Meet your

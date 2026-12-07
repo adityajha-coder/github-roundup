@@ -23,7 +23,7 @@ export default function LanguageCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               className="rounded-[1.6cqw] border border-white/20 bg-black/35 px-[3.2cqw] py-[1.4cqw] font-mono text-[2.8cqw] font-bold text-[#5ff0d0]"
             >
               ~/git $ detect-lang
@@ -31,7 +31,7 @@ export default function LanguageCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08, duration: 0.4 }}
+              transition={{ delay: 0.12, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} mt-[4cqw] text-[8.2cqw] font-extrabold leading-[1.08] tracking-[-.025em] text-white`}
             >
               You spoke a few
@@ -49,7 +49,7 @@ export default function LanguageCard({ wrap }: CardProps) {
                   key={tok}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.14 + i * 0.06, duration: 0.3 }}
+                  transition={{ delay: 0.2 + i * 0.08, duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
                   className="rounded-[1.4cqw] border border-white/15 bg-white/10 px-[2.6cqw] py-[1.2cqw]"
                   style={{ color: col }}
                 >
@@ -63,7 +63,7 @@ export default function LanguageCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, y: 26, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.42, ease: [0.2, 0.8, 0.2, 1] }}
+              transition={{ duration: 0.68, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} holotxt text-[10cqw] font-black leading-[1.06] tracking-[-.03em]`}
             >
               But one ran

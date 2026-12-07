@@ -21,7 +21,7 @@ export default function CalendarCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} text-[8.4cqw] font-extrabold leading-[1.08] tracking-[-.025em] text-[#111]`}
             >
               Day after day,
@@ -34,7 +34,7 @@ export default function CalendarCard({ wrap }: CardProps) {
                   key={i}
                   initial={{ opacity: 0, scale: 0.4 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.08 + i * 0.035, duration: 0.28 }}
+                  transition={{ delay: 0.12 + i * 0.045, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="aspect-square rounded-[1.2cqw]"
                   style={{ background: `hsl(${i * 22 + 320} 90% 54% / ${o})` }}
                 />
@@ -46,13 +46,13 @@ export default function CalendarCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, scale: 0.6, rotate: -8 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
               className="mb-[5cqw] h-[11cqw] w-[11cqw] rounded-[2cqw] border-[.45cqw] border-[#111] bg-lime shadow-[.8cqw_.8cqw_0_#111]"
             />
             <motion.div
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08, duration: 0.4 }}
+              transition={{ delay: 0.14, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} text-[8.6cqw] font-black leading-[1.12] tracking-[-.025em] text-[#111]`}
             >
               One month{" "}

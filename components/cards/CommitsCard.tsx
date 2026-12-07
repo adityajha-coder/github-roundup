@@ -17,7 +17,7 @@ export default function CommitsCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, rotate: -6, y: 16 }}
               animate={{ opacity: 1, rotate: -2, y: 0 }}
-              transition={{ duration: 0.38 }}
+              transition={{ duration: 0.58, ease: [0.16, 1, 0.3, 1] }}
               className="glass rounded-[2.4cqw] px-[3.6cqw] py-[2cqw] font-mono text-[3cqw] font-bold text-white/90"
             >
               $ git commit -m &quot;...&quot;
@@ -25,7 +25,7 @@ export default function CommitsCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.08, duration: 0.42 }}
+              transition={{ delay: 0.12, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} mt-[5cqw] text-[8.8cqw] font-black leading-[1.06] tracking-[-.025em] text-white`}
             >
               Commit messages
@@ -38,7 +38,7 @@ export default function CommitsCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.38 }}
+              transition={{ duration: 0.62, ease: [0.16, 1, 0.3, 1] }}
               className={`${WIDE} mb-[6cqw] text-[8.8cqw] font-black leading-[1.06] tracking-[-.025em] text-[#ffc24a]`}
             >
               We read between
@@ -48,7 +48,7 @@ export default function CommitsCard({ wrap }: CardProps) {
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+              transition={{ delay: 0.12, duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               className="-mx-[7cqw] border-y-[.4cqw] border-white bg-[#111] px-[7cqw] py-[2cqw] font-mono text-[3.4cqw] font-bold uppercase tracking-[.16em] text-lime"
             >
               FIX · WIP · REFACTOR · UPDATE · SHIP

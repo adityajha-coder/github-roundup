@@ -1,6 +1,5 @@
 import type { Mascot, Wrap } from "./types";
 import { cached } from "./cache";
-import { findTwins } from "./twins";
 import { isValidLogin } from "./validate";
 
 export { isValidLogin };
@@ -195,7 +194,7 @@ async function fetchWrap(login: string, year: number): Promise<Wrap> {
   const pick = pool[0];
 
   const totalContribs = cc.contributionCalendar.totalContributions;
-  const base: Omit<Wrap, "persona" | "twins"> = {
+  const base: Omit<Wrap, "persona"> = {
     login: u.login,
     name: u.name,
     avatarUrl: u.avatarUrl,
@@ -231,11 +230,10 @@ async function fetchWrap(login: string, year: number): Promise<Wrap> {
         : null,
     },
   };
-  const p = persona(base);
-  return { ...base, persona: p, twins: findTwins({ ...base, persona: p }) };
+  return { ...base, persona: persona(base) };
 }
 
-function persona(w: Omit<Wrap, "persona" | "twins">): Wrap["persona"] {
+function persona(w: Omit<Wrap, "persona">): Wrap["persona"] {
   const sum = w.hours.reduce((a, b) => a + b, 0) || 1;
   const share = (hs: number[]) => hs.reduce((a, h) => a + w.hours[h], 0) / sum;
   const night = share([22, 23, 0, 1, 2, 3, 4]);
