@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, MotionConfig, animate, motion, useMotionValue } from "framer-motion";
 import type { Wrap } from "@/lib/types";
 import { CARDS } from "./cards";
+import MusicToggle from "./MusicToggle";
 
 const DUR = 15; // seconds per card (includes 2-beat intro)
 
@@ -86,7 +87,18 @@ export default function Story({ wrap }: { wrap: Wrap }) {
               </div>
             ))}
           </div>
-          <Link data-act="close" href="/" aria-label="Close" className="absolute right-[5cqw] top-[7cqw] z-30 font-mono text-[3.6cqw] text-white/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]">✕</Link>
+          <div className="absolute right-[5cqw] top-[6.4cqw] z-30 flex items-center gap-[2.4cqw]">
+            <MusicToggle />
+            <Link
+              data-act="close"
+              href="/"
+              aria-label="Close"
+              onPointerDown={(e) => e.stopPropagation()}
+              className="grid h-[6.2cqw] w-[6.2cqw] place-items-center rounded-full border border-white/25 bg-black/40 font-mono text-[3cqw] text-white/90 backdrop-blur-md transition hover:bg-black/55 active:scale-95"
+            >
+              ✕
+            </Link>
+          </div>
 
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
