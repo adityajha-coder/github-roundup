@@ -5,25 +5,11 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import Brand from "./Brand";
 import SquaresField from "./SquaresField";
+import VersusSection from "./VersusSection";
 import { isValidLogin, normalizeLogin } from "@/lib/validate";
 
 const HINT = "No login needed. We only read public GitHub data.";
 const YEAR = new Date().getFullYear();
-
-type Sample = { bg: string; fg?: string; label: string; big: string; small?: boolean; note: string; bars?: number[]; hbars?: number[] };
-const SAMPLES: Sample[] = [
-  { bg: "#ff8a6b", label: "01 / Contributions", big: "1,847", note: "More than 78% of developers.", bars: [30, 45, 38, 62, 55, 80, 100] },
-  { bg: "#c6ff3a", label: "03 / When you code", big: "11PM", note: "Your peak hour. Night coder, confirmed.", bars: [40, 12, 8, 25, 35, 70, 100] },
-  { bg: "#111", fg: "#c6ff3a", label: "04 / Language of the year", big: "TypeScript", small: true, note: "46% of your year.", hbars: [100, 48, 30, 20] },
-  { bg: "#ff4fa3", label: "06 / Top repos", big: "14 repos", note: "412 commits in your top repository.", hbars: [100, 62, 34, 18] },
-  { bg: "#5ff0d0", label: "07 / You are", big: "The Midnight Refactorer", small: true, note: "61% of commits after 10 PM." },
-];
-
-const STEPS = [
-  ["01", "Type a username", "No account and no login. We read only public GitHub data."],
-  ["02", "Watch your year", "Tap through your story: busiest day, longest streak, top languages and more."],
-  ["03", "Share it", "Send a link or save a poster. Challenge a friend to see who coded harder."],
-];
 
 function Logo() {
   return (
@@ -128,65 +114,7 @@ export default function Hero() {
           </p>
         </div>
       </header>
-
-      <section id="see" className="mx-auto max-w-[1200px] px-5 pb-6 pt-16 sm:px-7 sm:pt-[88px]">
-        <p className="text-xs font-bold uppercase tracking-[.16em]">What you get</p>
-        <h2 className="mt-3.5 max-w-[760px] text-balance font-display text-[clamp(1.9rem,4.8vw,3.75rem)] font-extrabold leading-none tracking-[-0.04em]">9 cards. One story. Yours.</h2>
-        <div className="-mr-5 mt-2 flex snap-x snap-mandatory gap-[26px] overflow-x-auto pb-11 pl-1 pr-3 pt-9">
-          {SAMPLES.map((s, i) => (
-            <motion.div
-              key={s.label}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ delay: i * 0.07, duration: 0.5 }}
-              className={i % 2 ? "mt-8" : ""}
-            >
-              <div
-                className="flex aspect-[9/16] w-[210px] flex-none snap-start flex-col border-[3px] border-ink p-4 shadow-[6px_6px_0_var(--ink)] transition hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[10px_10px_0_var(--ink)] active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0_var(--ink)]"
-                style={{ background: s.bg, color: s.fg ?? "#111" }}
-              >
-                <div className="text-[11px] font-bold uppercase tracking-[.1em]">{s.label}</div>
-                <div className={`mt-auto font-display font-extrabold leading-[.95] tracking-[-0.04em] ${s.small ? "text-[30px]" : "text-[46px]"}`}>{s.big}</div>
-                <div className="mt-2.5 text-xs leading-normal">{s.note}</div>
-                {s.bars && (
-                  <div className="mt-4 flex h-14 items-end gap-[3px]">
-                    {s.bars.map((h, k) => <i key={k} className="flex-1 bg-[#111]" style={{ height: `${h}%` }} />)}
-                  </div>
-                )}
-                {s.hbars && (
-                  <div className="mt-3.5 grid gap-1.5">
-                    {s.hbars.map((w, k) => <i key={k} className="block h-[9px] bg-lime" style={{ width: `${w}%` }} />)}
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-        <p className="text-[13px] opacity-70">Sample data. Your roundup uses your real GitHub activity.</p>
-      </section>
-
-      <section id="how" className="mx-auto max-w-[1200px] px-5 pb-6 pt-16 sm:px-7 sm:pt-[88px]">
-        <p className="text-xs font-bold uppercase tracking-[.16em]">How it works</p>
-        <h2 className="mt-3.5 max-w-[760px] text-balance font-display text-[clamp(1.9rem,4.8vw,3.75rem)] font-extrabold leading-none tracking-[-0.04em]">From username to story in seconds.</h2>
-        <div className="mt-9 grid border-[3px] border-ink md:grid-cols-3">
-          {STEPS.map(([n, t, d]) => (
-            <div key={n} className="border-b-[3px] border-ink p-7 last:border-b-0 md:border-b-0 md:border-r-[3px] md:last:border-r-0">
-              <b className="block font-display text-[52px] font-extrabold leading-none tracking-[-0.04em]">{n}</b>
-              <h3 className="mb-2.5 mt-[18px] font-display text-2xl font-extrabold leading-[1.1] tracking-tight">{t}</h3>
-              <p className="text-sm leading-relaxed opacity-80">{d}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-[30px] border-[3px] border-ink bg-lime p-[18px_22px] text-sm font-bold leading-relaxed text-[#111] shadow-[6px_6px_0_var(--ink)]">
-          Public data only. No account, no OAuth login, and no GitHub credentials required.
-        </div>
-      </section>
-
-      <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 px-5 pb-10 pt-14 text-[13px] opacity-75 sm:px-7">
-        <span><Brand /> © {YEAR}</span>
-        <span>Not affiliated with GitHub.</span>
-      </footer>
+      <VersusSection />
     </>
   );
 }

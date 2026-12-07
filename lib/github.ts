@@ -306,6 +306,7 @@ async function fetchWrap(login: string, year: number): Promise<Wrap> {
     peakHour,
     hasHours,
     languages,
+    languageCount: langMap.size,
     repos: repoRows.slice(0, 5),
     repoCount: repoRows.length,
     code: { additions, deletions, sampled: commits.length },

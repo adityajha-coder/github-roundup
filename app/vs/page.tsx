@@ -1,0 +1,27 @@
+import Link from "next/link";
+import Brand from "@/components/Brand";
+import VersusSection from "@/components/VersusSection";
+
+export const metadata = {
+  title: "VS Friend | GitHub-RoundUp",
+};
+
+export default function VersusIndexPage() {
+  return (
+    <main className="min-h-[100svh] pb-16">
+      <nav className="mx-auto flex max-w-[1200px] items-center justify-between px-5 py-5 sm:px-7">
+        <Link href="/" className="flex items-center gap-2 text-xl">
+          <Brand />
+        </Link>
+        <Link
+          href="/"
+          className="rounded-full border-2 border-ink bg-paper px-4 py-1.5 font-mono text-xs font-extrabold uppercase tracking-[.08em]"
+        >
+          Single Wrap
+        </Link>
+      </nav>
+      <VersusSection standalone />
+    </main>
+  );
+}
+

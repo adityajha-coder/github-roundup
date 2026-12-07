@@ -19,6 +19,7 @@ export type Wrap = {
   peakHour: number;
   hasHours: boolean;
   languages: { name: string; share: number; commits: number }[];
+  languageCount?: number; // distinct primary languages across top repos
   repos: { name: string; commits: number; language: string | null }[];
   repoCount: number; // repos with commits (top 25 by activity)
   code: { additions: number; deletions: number; sampled: number };

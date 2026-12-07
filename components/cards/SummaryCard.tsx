@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { type FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
 import { getSummaryTheme, renderSummaryPng } from "@/lib/export";
+import { isValidLogin, normalizeLogin } from "@/lib/validate";
 import { Avatar, type CardProps, dateLabel, fmt, hour, Pill, Rise, Shell, Tile, WIDE } from "./shared";
 
 const SUMMARY_BGS = [
@@ -14,9 +16,14 @@ const SUMMARY_BGS = [
 ] as const;
 
 export default function SummaryCard({ wrap, onReplay }: CardProps) {
+  const router = useRouter();
   const [bg, setBg] = useState("#0b0708");
   const [saving, setSaving] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [vsOpen, setVsOpen] = useState(false);
+  const [friend, setFriend] = useState("");
+  const [vsErr, setVsErr] = useState("");
+  const [vsBusy, setVsBusy] = useState(false);
   const theme = getSummaryTheme(bg);
   const mxM = Math.max(1, ...wrap.months);
   const top = wrap.languages[0]?.name ?? "n/a";
@@ -197,7 +204,71 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
           )}
         </div>
       </Rise>
-      <Rise i={4} className="mt-auto flex flex-col items-center gap-[2.4cqw] pt-[2cqw]">
+      <Rise i={4} className="relative mt-auto flex flex-col items-center gap-[2.4cqw] pt-[2cqw]">
+        <AnimatePresence>
+          {vsOpen && (
+            <motion.form
+              data-act="vs-form"
+              initial={{ opacity: 0, y: 8, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 6, scale: 0.96 }}
+              transition={{ duration: 0.2 }}
+              onPointerDown={(e) => e.stopPropagation()}
+              onSubmit={(e: FormEvent) => {
+                e.preventDefault();
+                if (vsBusy) return;
+                const opp = normalizeLogin(friend);
+                if (!opp) return setVsErr("Enter a friend's GitHub username.");
+                if (!isValidLogin(opp)) return setVsErr("Invalid GitHub username.");
+                if (opp.toLowerCase() === wrap.login.toLowerCase()) {
+                  return setVsErr("Pick a different username than yours.");
+                }
+                setVsErr("");
+                setVsBusy(true);
+                router.push(`/vs/${wrap.login}/${opp}`);
+              }}
+              noValidate
+              className="absolute bottom-full left-0 right-0 z-30 mb-[2.2cqw] rounded-[3.2cqw] border-[.45cqw] border-[#111] bg-[#111] p-[3.2cqw] text-white shadow-[.9cqw_.9cqw_0_#c6ff3a]"
+            >
+              <div className="mb-[2cqw] flex items-center justify-between font-mono text-[2.4cqw] font-extrabold uppercase tracking-[.1em] text-lime">
+                <span>5-Card Duel vs Friend</span>
+                <button
+                  type="button"
+                  data-act="vs-close"
+                  onClick={() => { setVsOpen(false); setVsErr(""); }}
+                  aria-label="Close VS Friend"
+                  className="text-white/70 hover:text-white"
+                >
+                  ✕
+                </button>
+              </div>
+              <div className="flex items-center gap-[1.8cqw] rounded-full border-[.35cqw] border-white/25 bg-white/10 p-[1cqw]">
+                <input
+                  value={friend}
+                  onChange={(e) => { setFriend(e.target.value); if (vsErr) setVsErr(""); }}
+                  placeholder="@friend-username"
+                  aria-label="Friend GitHub username"
+                  autoFocus
+                  spellCheck={false}
+                  maxLength={80}
+                  className="min-w-0 flex-1 bg-transparent px-[2.4cqw] py-[1.2cqw] font-mono text-[2.9cqw] font-bold text-white outline-none placeholder:text-white/45"
+                />
+                <button
+                  type="submit"
+                  data-act="vs-go"
+                  disabled={vsBusy}
+                  className="shrink-0 rounded-full bg-lime px-[3.6cqw] py-[1.4cqw] font-mono text-[2.6cqw] font-black uppercase text-[#111] disabled:opacity-60"
+                >
+                  {vsBusy ? "Go…" : "VS →"}
+                </button>
+              </div>
+              {vsErr && (
+                <p className="mt-[1.4cqw] font-mono text-[2.3cqw] font-bold text-[#ff70b8]">{vsErr}</p>
+              )}
+            </motion.form>
+          )}
+        </AnimatePresence>
+
         <div className="glass flex items-center justify-center gap-[2.2cqw] rounded-full px-[3cqw] py-[1.4cqw]">
           {SUMMARY_BGS.map((c) => {
             const active = bg === c.hex;
@@ -215,14 +286,22 @@ export default function SummaryCard({ wrap, onReplay }: CardProps) {
             );
           })}
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-[2.5cqw]">
-          <button data-act="save" type="button" onClick={save} disabled={saving} className="glass rounded-full px-[4.6cqw] py-[2cqw] font-mono text-[3cqw] font-extrabold text-white disabled:opacity-60">
+        <div className="flex flex-wrap items-center justify-center gap-[1.8cqw]">
+          <button data-act="save" type="button" onClick={save} disabled={saving} className="glass rounded-full px-[3.4cqw] py-[1.9cqw] font-mono text-[2.7cqw] font-extrabold text-white disabled:opacity-60">
             {saving ? "Saving…" : "Save"}
           </button>
-          <button data-act="share" type="button" onClick={share} className="rounded-full bg-lime px-[4.8cqw] py-[2cqw] font-mono text-[3cqw] font-extrabold text-[#111] shadow-[.6cqw_.6cqw_0_#111]">
+          <button data-act="share" type="button" onClick={share} className="rounded-full bg-lime px-[3.6cqw] py-[1.9cqw] font-mono text-[2.7cqw] font-extrabold text-[#111] shadow-[.55cqw_.55cqw_0_#111]">
             {copied ? "Link copied" : "Share"}
           </button>
-          <button data-act="replay" type="button" onClick={onReplay} className="glass rounded-full px-[4.6cqw] py-[2cqw] font-mono text-[3cqw] font-extrabold text-white">
+          <button
+            data-act="vs"
+            type="button"
+            onClick={() => setVsOpen((o) => !o)}
+            className="rounded-full border-[.35cqw] border-[#111] bg-[#fe51ad] px-[3.4cqw] py-[1.65cqw] font-mono text-[2.7cqw] font-black text-[#111] shadow-[.55cqw_.55cqw_0_#111]"
+          >
+            VS Friend
+          </button>
+          <button data-act="replay" type="button" onClick={onReplay} className="glass rounded-full px-[3.4cqw] py-[1.9cqw] font-mono text-[2.7cqw] font-extrabold text-white">
             Replay
           </button>
         </div>
