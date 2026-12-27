@@ -16,7 +16,7 @@
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="https://git-roundup.vercel.app/vs"><strong>VS Friend ↗</strong></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="./public/github-roundup-showcase.mp4"><strong>Watch Promo ↗</strong></a>
+  <a href="#see-it-in-action"><strong>Watch Promo ↗</strong></a>
 </p>
 
 <p>
@@ -34,13 +34,7 @@
 
 <div align="center">
 
-<video src="./public/github-roundup-showcase.mp4" controls autoplay loop muted playsinline width="100%">
-  Your viewer doesn't support inline video playback.
-</video>
-
-<p>
-  <a href="./public/github-roundup-showcase.mp4"><strong>▶ Play github-roundup-showcase.mp4</strong></a>
-</p>
+<!-- Drag and drop public/github-roundup-showcase.mp4 here inside GitHub's web editor, then commit the generated user-attachments URL. -->
 
 </div>
 
